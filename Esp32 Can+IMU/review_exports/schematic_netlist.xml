@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/cole/Desktop/Esp32 Can+IMU/Esp32 Can+IMU.kicad_sch</source>
-    <date>2026-06-02T14:34:24</date>
+    <source>/Users/cole/Desktop/Rolly/Esp32 Can+IMU/Esp32 Can+IMU.kicad_sch</source>
+    <date>2026-07-04T12:19:35</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -24,64 +24,6 @@
     </sheet>
   </design>
   <components>
-    <comp ref="3v3/2">
-      <value>CAN_VREF</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>7a47fada-25f9-4bef-b716-6e0d5061844f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="Boot1">
-      <value>10kΩ</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <description>Resistor, US symbol</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Resistor, US symbol</field>
-      </fields>
-      <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>99b18bda-ae68-4ab2-83d9-b34e1df23648</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="C1">
       <value>2.2uF 100v</value>
       <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
@@ -89,6 +31,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -96,6 +39,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -118,6 +62,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -125,6 +70,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -141,12 +87,13 @@
       </units>
     </comp>
     <comp ref="C3">
-      <value>100nF</value>
+      <value>1uF 10V X5R</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -154,6 +101,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -176,6 +124,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -183,6 +132,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -205,6 +155,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -212,6 +163,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -234,6 +186,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -241,6 +194,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -263,6 +217,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -270,6 +225,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -292,6 +248,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -299,6 +256,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -321,6 +279,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -328,6 +287,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -345,18 +305,20 @@
     </comp>
     <comp ref="C10">
       <value>22uF</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
       </fields>
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -373,25 +335,27 @@
       </units>
     </comp>
     <comp ref="C11">
-      <value>1uF 10V X5R</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <value>4.7uF X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
       </fields>
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>30a4f046-d5b2-440e-a7d9-aca14f36767b</tstamps>
+      <tstamps>eda29683-203d-43db-af64-2e6a9d2b40f7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -408,6 +372,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -415,6 +380,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -437,6 +403,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -444,6 +411,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -460,12 +428,13 @@
       </units>
     </comp>
     <comp ref="C14">
-      <value>4.7uF 10V X5R</value>
+      <value>1uF 10V X5R</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -473,12 +442,13 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>93ec21c6-e030-4a48-b6c2-f689d15d7613</tstamps>
+      <tstamps>3a43f79b-5b8e-426c-b94d-85aa42be620a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -489,12 +459,13 @@
       </units>
     </comp>
     <comp ref="C15">
-      <value>100nF</value>
+      <value>1uF 10V X5R</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor, small symbol</field>
@@ -502,6 +473,7 @@
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="capacitor cap"/>
@@ -517,71 +489,169 @@
         </unit>
       </units>
     </comp>
-    <comp ref="CAND1">
-      <value>CAN_D</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
+    <comp ref="C16">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">test point</field>
+        <field name="Description">Unpolarized capacitor, small symbol</field>
       </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8165d3b9-1d18-404f-8d88-e04bc4708f43</tstamps>
+      <tstamps>73cdc8ab-57d1-4ecd-8376-3b40b280d2f8</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="CANR1">
-      <value>CAN_R</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
+    <comp ref="C17">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Unpolarized capacitor, small symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">test point</field>
+        <field name="Description">Unpolarized capacitor, small symbol</field>
       </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c29baa81-5324-462a-882e-8b8f82013d10</tstamps>
+      <tstamps>f0ad603d-c112-48a3-bbf7-0e2e9d363e87</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Unpolarized capacitor, small symbol</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor, small symbol</field>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fabe79bd-1edc-4e70-a7b5-828cd2749701</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor, small symbol</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor, small symbol</field>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>023e4638-cfe1-4d61-87d8-cd1e8473c1d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>22uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>Unpolarized capacitor, small symbol</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor, small symbol</field>
+      </fields>
+      <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="ki_keywords" value="capacitor cap"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7589e7d3-1dc7-44b8-9924-bd4d398f1281</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="CAN_TERM1">
-      <value>CAN_TERM</value>
+      <value>CAN 120R</value>
       <footprint>Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</footprint>
       <description>Solder Jumper, 2-pole, open</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</field>
         <field name="Datasheet"/>
         <field name="Description">Solder Jumper, 2-pole, open</field>
@@ -589,6 +659,7 @@
       <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -606,42 +677,46 @@
       </units>
     </comp>
     <comp ref="D2">
-      <value>SS54</value>
-      <footprint>Diode_SMD:D_SMA</footprint>
-      <description>Schottky diode</description>
+      <value>WS2812B-2020</value>
+      <footprint>LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</footprint>
+      <datasheet>https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf</datasheet>
+      <description>RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Diode_SMD:D_SMA</field>
-        <field name="Datasheet"/>
-        <field name="Description">Schottky diode</field>
+        <field name="Label">Status</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf</field>
+        <field name="Description">RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA</field>
       </fields>
-      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <libsource lib="LED" part="WS2812B-2020" description="RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"/>
+      <property name="Label" value="Status"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="diode Schottky"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <property name="ki_keywords" value="RGB LED NeoPixel Nano addressable"/>
+      <property name="ki_fp_filters" value="LED*WS2812*-2020_PLCC4*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a470f966-d8aa-4ea9-8e29-731332c89af4</tstamps>
+      <tstamps>58fc9c63-707a-4474-9c10-09caa6b0f878</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="4"/>
             <pin num="2"/>
+            <pin num="1"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="D3">
-      <value>Green</value>
+      <value>PWR</value>
       <footprint>LED_SMD:LED_0603_1608Metric</footprint>
       <description>Light emitting diode</description>
       <fields>
         <field name="Sim.Pins">1=K 2=A</field>
         <field name="LCSC"/>
         <field name="LCSC#">C2986048</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Light emitting diode</field>
@@ -650,6 +725,7 @@
       <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C2986048"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -666,7 +742,7 @@
       </units>
     </comp>
     <comp ref="D4">
-      <value>Red</value>
+      <value>LIFE</value>
       <footprint>LED_SMD:LED_0603_1608Metric</footprint>
       <datasheet>https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/SMLE12_Series_Rev2.0_2007.pdf</datasheet>
       <description>Light emitting diode</description>
@@ -674,6 +750,7 @@
         <field name="PROD_ID">DIO-08575</field>
         <field name="LCSC"/>
         <field name="LCSC#">C19171390</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
         <field name="Datasheet">https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/SMLE12_Series_Rev2.0_2007.pdf</field>
         <field name="Description">Light emitting diode</field>
@@ -682,6 +759,7 @@
       <property name="PROD_ID" value="DIO-08575"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C19171390"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="SparkFun LED diode"/>
@@ -704,6 +782,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Diode_SMD:D_SMA</field>
         <field name="Datasheet"/>
         <field name="Description">Schottky diode</field>
@@ -711,6 +790,7 @@
       <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="diode Schottky"/>
@@ -727,25 +807,30 @@
       </units>
     </comp>
     <comp ref="D6">
-      <value>SS54</value>
-      <footprint>Diode_SMD:D_SMA</footprint>
-      <description>Schottky diode</description>
+      <value>FAULT</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <datasheet>https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/SMLE12_Series_Rev2.0_2007.pdf</datasheet>
+      <description>Light emitting diode</description>
       <fields>
+        <field name="PROD_ID">DIO-08575</field>
         <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Diode_SMD:D_SMA</field>
-        <field name="Datasheet"/>
-        <field name="Description">Schottky diode</field>
+        <field name="LCSC#">C19171390</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet">https://media.digikey.com/pdf/Data%20Sheets/Rohm%20PDFs/SMLE12_Series_Rev2.0_2007.pdf</field>
+        <field name="Description">Light emitting diode</field>
       </fields>
-      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <libsource lib="PCM_SparkFun-LED" part="LED_Blue_0603" description="Light emitting diode"/>
+      <property name="PROD_ID" value="DIO-08575"/>
       <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <property name="LCSC#" value="C19171390"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="diode Schottky"/>
-      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <property name="ki_keywords" value="SparkFun LED diode"/>
+      <property name="ki_fp_filters" value="LED* LED_SMD:* LED_THT:*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>117de8c0-789d-4125-852c-f8d351fc45c2</tstamps>
+      <tstamps>94a81a21-3c7a-4774-afe9-9ef837c163b9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -762,6 +847,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Diode_SMD:D_SMA</field>
         <field name="Datasheet"/>
         <field name="Description">Schottky diode</field>
@@ -769,6 +855,7 @@
       <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="diode Schottky"/>
@@ -791,6 +878,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Diode_SMD:D_SMA</field>
         <field name="Datasheet"/>
         <field name="Description">Schottky diode</field>
@@ -798,12 +886,75 @@
       <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>49d0745b-1116-482a-9c54-6ee0d69e7ae8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>SS54</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <description>Schottky diode</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a53fee51-bc24-4ead-b770-00047e59f29b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D10">
+      <value>SS54</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <description>Schottky diode</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c579502c-a1a6-4b5f-ad95-fe411dbe1044</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -820,6 +971,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Diode_SMD:D_SMB</field>
         <field name="Datasheet"/>
         <field name="Description">Schottky diode</field>
@@ -827,6 +979,7 @@
       <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="diode Schottky"/>
@@ -849,6 +1002,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C41367225</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder</field>
         <field name="Datasheet"/>
         <field name="Description">Fuse</field>
@@ -856,6 +1010,7 @@
       <libsource lib="Device" part="Fuse" description="Fuse"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C41367225"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="fuse"/>
@@ -872,19 +1027,21 @@
       </units>
     </comp>
     <comp ref="H1">
-      <value>MountingHole</value>
-      <footprint>MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</footprint>
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
       <description>Mounting Hole with connection</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
         <field name="Datasheet"/>
         <field name="Description">Mounting Hole with connection</field>
       </fields>
       <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -901,19 +1058,21 @@
       </units>
     </comp>
     <comp ref="H2">
-      <value>MountingHole</value>
-      <footprint>MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</footprint>
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
       <description>Mounting Hole with connection</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
         <field name="Datasheet"/>
         <field name="Description">Mounting Hole with connection</field>
       </fields>
       <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -930,19 +1089,21 @@
       </units>
     </comp>
     <comp ref="H3">
-      <value>MountingHole</value>
-      <footprint>MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</footprint>
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
       <description>Mounting Hole with connection</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
         <field name="Datasheet"/>
         <field name="Description">Mounting Hole with connection</field>
       </fields>
       <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -959,19 +1120,21 @@
       </units>
     </comp>
     <comp ref="H4">
-      <value>MountingHole</value>
-      <footprint>MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</footprint>
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
       <description>Mounting Hole with connection</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
         <field name="Datasheet"/>
         <field name="Description">Mounting Hole with connection</field>
       </fields>
       <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -988,12 +1151,13 @@
       </units>
     </comp>
     <comp ref="J1">
-      <value>Conn_01x04_Pin</value>
+      <value>CAN0</value>
       <footprint>Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal</footprint>
       <description>Generic connector, single row, 01x04, script generated</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C189895</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal</field>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x04, script generated</field>
@@ -1001,6 +1165,7 @@
       <libsource lib="Connector" part="Conn_01x04_Pin" description="Generic connector, single row, 01x04, script generated"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C189895"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -1019,12 +1184,13 @@
       </units>
     </comp>
     <comp ref="J2">
-      <value>Conn_01x04_Pin</value>
+      <value>CAN1</value>
       <footprint>Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal</footprint>
       <description>Generic connector, single row, 01x04, script generated</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C189895</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal</field>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x04, script generated</field>
@@ -1032,6 +1198,7 @@
       <libsource lib="Connector" part="Conn_01x04_Pin" description="Generic connector, single row, 01x04, script generated"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C189895"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -1049,27 +1216,59 @@
         </unit>
       </units>
     </comp>
-    <comp ref="J4">
-      <value>PINHD_1x3_Male</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
-      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+    <comp ref="J3">
+      <value>Conn_01x09_Pin</value>
+      <footprint>Pogo:Untitled</footprint>
+      <description>Generic connector, single row, 01x09, script generated</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Pogo:Untitled</field>
         <field name="Datasheet"/>
-        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+        <field name="Description">Generic connector, single row, 01x09, script generated</field>
       </fields>
-      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <libsource lib="Connector" part="Conn_01x09_Pin" description="Generic connector, single row, 01x09, script generated"/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d7929ab0-3d18-4fb9-9ad4-e1ed55843f0d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>UART1</value>
+      <footprint>Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal</footprint>
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <fields>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="Pin Header"/>
-      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf242f3e-16af-4906-bdf0-55129e45f55c</tstamps>
+      <tstamps>f0cc8b72-ffd5-44d9-916a-0af7068721d5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1081,81 +1280,84 @@
       </units>
     </comp>
     <comp ref="J5">
-      <value>PINHD_1x3_Male</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
-      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <value>Conn_01x09_Pin</value>
+      <footprint>Pogo:Untitled</footprint>
+      <description>Generic connector, single row, 01x09, script generated</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Pogo:Untitled</field>
         <field name="Datasheet"/>
-        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+        <field name="Description">Generic connector, single row, 01x09, script generated</field>
       </fields>
-      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <libsource lib="Connector" part="Conn_01x09_Pin" description="Generic connector, single row, 01x09, script generated"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="Pin Header"/>
-      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bd5d427f-aa41-4eb3-ac66-c3756b43dc5f</tstamps>
+      <tstamps>b6ea0205-8bf3-457d-b265-b738b392b180</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
             <pin num="2"/>
             <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="J6">
-      <value>PINHD_1x3_Male</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
-      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <value>5V ⏚</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
-      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="Pin Header"/>
-      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cbc6f067-1012-47bc-ac0f-4f74a97b60d6</tstamps>
+      <tstamps>2d0ab1b7-0fbb-47f2-94e8-0952a6547f96</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
             <pin num="2"/>
-            <pin num="3"/>
           </pins>
         </unit>
       </units>
     </comp>
     <comp ref="J7">
-      <value>PINHD_1x3_Male</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <value>PWM1</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
       <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Number">1</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
         <field name="Datasheet"/>
         <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
       </fields>
       <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Number" value="1"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -1174,19 +1376,23 @@
       </units>
     </comp>
     <comp ref="J8">
-      <value>PINHD_1x3_Male</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <value>PWM2</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
       <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Number">2</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
         <field name="Datasheet"/>
         <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
       </fields>
       <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Number" value="2"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -1205,19 +1411,23 @@
       </units>
     </comp>
     <comp ref="J9">
-      <value>PINHD_1x3_Male</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <value>PWM3</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
       <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Number">4</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
         <field name="Datasheet"/>
         <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
       </fields>
       <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Number" value="4"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -1235,8 +1445,43 @@
         </unit>
       </units>
     </comp>
+    <comp ref="J10">
+      <value>PWM4</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
+      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Number">4</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+      </fields>
+      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Number" value="4"/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="Pin Header"/>
+      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61c0fe5f-eead-49c4-a864-2afd296f29b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="J11">
-      <value>Qwiic_Vertical</value>
+      <value>Qwiic</value>
       <footprint>Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical</footprint>
       <datasheet>https://www.jst-mfg.com/product/pdf/eng/eSH.pdf</datasheet>
       <description>4 pin JST 1mm polarized connector for I2C</description>
@@ -1244,6 +1489,7 @@
         <field name="PROD_ID">CONN-14483</field>
         <field name="LCSC"/>
         <field name="LCSC#">C160390</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical</field>
         <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eSH.pdf</field>
         <field name="Description">4 pin JST 1mm polarized connector for I2C</field>
@@ -1252,6 +1498,7 @@
       <property name="PROD_ID" value="CONN-14483"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C160390"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="SparkFun connector"/>
@@ -1272,26 +1519,164 @@
       </units>
     </comp>
     <comp ref="J12">
-      <value>USB_C_Receptacle_USB2.0_16P</value>
-      <footprint>Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x</footprint>
+      <value>ADC1</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
+      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Number">1</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+      </fields>
+      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Number" value="1"/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="Pin Header"/>
+      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb0eaba0-4036-444d-b22f-121dd7412671</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J13">
+      <value>ADC2</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
+      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Number">2</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+      </fields>
+      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Number" value="2"/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="Pin Header"/>
+      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4fb9b3bd-3039-42c2-aed1-c286ccecb28e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J14">
+      <value>ADC3</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
+      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Number">3</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+      </fields>
+      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Number" value="3"/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="Pin Header"/>
+      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ab46626-a2ff-4d0a-bbfc-30f9963d3c28</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J15">
+      <value>ADC4</value>
+      <footprint>Connector:PinHeader_1x03_P2.54mm_Vertical_Close</footprint>
+      <description>Pin Header male with pin space 2.54mm. Pin Count -3</description>
+      <fields>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
+        <field name="Number">4</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector:PinHeader_1x03_P2.54mm_Vertical_Close</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pin Header male with pin space 2.54mm. Pin Count -3</field>
+      </fields>
+      <libsource lib="PCM_SL_Pin_Headers" part="PINHD_1x3_Male" description="Pin Header male with pin space 2.54mm. Pin Count -3"/>
+      <property name="LCSC" value=""/>
+      <property name="LCSC#" value=""/>
+      <property name="Number" value="4"/>
+      <property name="Mfg Part#" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="Pin Header"/>
+      <property name="ki_fp_filters" value="PinHeader_1x03_P2.54mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9a2bb0f-7cf9-4567-9c64-6c8ccacf21a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J17">
+      <value>USB C IN</value>
+      <footprint>Connector_USB:USB_C_Receptacle_JAE_DX07S016JA1R1500</footprint>
       <datasheet>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</datasheet>
       <description>USB 2.0-only 16P Type-C Receptacle connector</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#">C2843970</field>
-        <field name="Footprint">Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_JAE_DX07S016JA1R1500</field>
         <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
         <field name="Description">USB 2.0-only 16P Type-C Receptacle connector</field>
       </fields>
       <libsource lib="Connector" part="USB_C_Receptacle_USB2.0_16P" description="USB 2.0-only 16P Type-C Receptacle connector"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value="C2843970"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="usb universal serial bus type-C USB2.0"/>
       <property name="ki_fp_filters" value="USB*C*Receptacle*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4ade20f8-d0f2-4ee4-accc-d91626678b6c</tstamps>
+      <tstamps>76e5b75d-9da2-4b0b-9f5c-f19f000aea4f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1316,96 +1701,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="JP2">
-      <value>3v3 input</value>
-      <footprint>Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</footprint>
-      <description>Solder Jumper, 2-pole, open</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">Solder Jumper, 2-pole, open</field>
-      </fields>
-      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="solder jumper SPST"/>
-      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>5da484c1-315f-4081-9664-99f1206dff93</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="JP3">
-      <value>3v3 input</value>
-      <footprint>Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</footprint>
-      <description>Solder Jumper, 2-pole, open</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">Solder Jumper, 2-pole, open</field>
-      </fields>
-      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="solder jumper SPST"/>
-      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>c4bcad91-c61f-4d69-953f-9475a123dac8</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="JP4">
-      <value>3v3 input</value>
-      <footprint>Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</footprint>
-      <description>Solder Jumper, 2-pole, open</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">Solder Jumper, 2-pole, open</field>
-      </fields>
-      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="solder jumper SPST"/>
-      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>90aaa342-64c6-4f1a-b6d7-175da4afe0c1</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="L1">
       <value>8.2uH</value>
       <footprint>Inductor_SMD:L_Changjiang_FNR4010S</footprint>
@@ -1413,6 +1708,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C45958745</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Inductor_SMD:L_Changjiang_FNR4010S</field>
         <field name="Datasheet"/>
         <field name="Description">Inductor</field>
@@ -1420,6 +1716,7 @@
       <libsource lib="Device" part="L" description="Inductor"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C45958745"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
@@ -1436,19 +1733,21 @@
       </units>
     </comp>
     <comp ref="R1">
-      <value>523k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <value>174k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
       </fields>
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1465,12 +1764,13 @@
       </units>
     </comp>
     <comp ref="R2">
-      <value>84.5kΩ</value>
+      <value>35.3k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1478,6 +1778,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1494,12 +1795,13 @@
       </units>
     </comp>
     <comp ref="R3">
-      <value>162kΩ</value>
+      <value>162k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1507,6 +1809,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1523,12 +1826,13 @@
       </units>
     </comp>
     <comp ref="R4">
-      <value>13.0kΩ</value>
+      <value>13.0k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1536,6 +1840,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1552,12 +1857,13 @@
       </units>
     </comp>
     <comp ref="R5">
-      <value>59kΩ</value>
+      <value>59k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1565,6 +1871,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1581,12 +1888,13 @@
       </units>
     </comp>
     <comp ref="R6">
-      <value>10.2kΩ</value>
+      <value>10.2k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1594,6 +1902,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1610,12 +1919,13 @@
       </units>
     </comp>
     <comp ref="R7">
-      <value>5.1kΩ</value>
+      <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1623,12 +1933,13 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b727c9db-c94d-456e-896c-cf14b56c3704</tstamps>
+      <tstamps>6d949d1a-49b6-4a9c-ae34-ab59d644e0ad</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1639,12 +1950,13 @@
       </units>
     </comp>
     <comp ref="R8">
-      <value>5.1kΩ</value>
+      <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1652,12 +1964,13 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ebaf3569-7bc6-493b-b53e-6d013653b537</tstamps>
+      <tstamps>99b18bda-ae68-4ab2-83d9-b34e1df23648</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1668,12 +1981,13 @@
       </units>
     </comp>
     <comp ref="R9">
-      <value>120Ω</value>
+      <value>120</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1681,6 +1995,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1696,13 +2011,14 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R12">
-      <value>33Ω</value>
+    <comp ref="R10">
+      <value>5.1k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1710,12 +2026,13 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>156f5999-3c7f-4bf2-a574-adeff3123a9c</tstamps>
+      <tstamps>c1aedde8-4dd1-440d-a52c-0d67705d536e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1725,13 +2042,14 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R13">
-      <value>33Ω</value>
+    <comp ref="R11">
+      <value>5.1k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1739,70 +2057,13 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e78e51bd-0cac-4cdb-9039-14541bb70bdf</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R14">
-      <value>33Ω</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <description>Resistor, US symbol</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Resistor, US symbol</field>
-      </fields>
-      <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a8fdaaf0-6faa-40bb-8f65-6492488a4c03</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R15">
-      <value>10kΩ</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <description>Resistor, US symbol</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Resistor, US symbol</field>
-      </fields>
-      <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>3a010802-f8e3-4468-9744-01685166e648</tstamps>
+      <tstamps>bc337c2d-8da7-480a-8b6f-46a4c35e110d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1813,12 +2074,13 @@
       </units>
     </comp>
     <comp ref="R16">
-      <value>10kΩ</value>
+      <value>100k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1826,41 +2088,13 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>037f48d8-7cb8-4f59-a481-09eb648d428e</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R17">
-      <value>10kΩ</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <description>Resistor, US symbol</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Resistor, US symbol</field>
-      </fields>
-      <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>20cf1602-0feb-4456-a42c-76854de4b722</tstamps>
+      <tstamps>eb87654b-de6e-467e-8453-749a06347bd6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1871,12 +2105,13 @@
       </units>
     </comp>
     <comp ref="R18">
-      <value>4.7kΩ</value>
+      <value>4.7k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1884,6 +2119,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1900,12 +2136,13 @@
       </units>
     </comp>
     <comp ref="R19">
-      <value>4.7kΩ</value>
+      <value>4.7k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1913,6 +2150,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1935,6 +2173,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1942,6 +2181,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1958,12 +2198,13 @@
       </units>
     </comp>
     <comp ref="R23">
-      <value>100Ω</value>
+      <value>100</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -1971,6 +2212,7 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1986,13 +2228,14 @@
         </unit>
       </units>
     </comp>
-    <comp ref="Reset1">
-      <value>10kΩ</value>
+    <comp ref="R24">
+      <value>100</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <description>Resistor, US symbol</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#"/>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor, US symbol</field>
@@ -2000,12 +2243,13 @@
       <libsource lib="Device" part="R_US" description="Resistor, US symbol"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6d949d1a-49b6-4a9c-ae34-ab59d644e0ad</tstamps>
+      <tstamps>f559b16c-e463-4af1-b01c-b4a9ef52c7b8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2015,30 +2259,29 @@
         </unit>
       </units>
     </comp>
-    <comp ref="SW1">
-      <value>SMD_4.2x3.2mm_h2.5mm</value>
-      <footprint>PCM_SparkFun-Switch:Push_SMD_4.2x3.2mm</footprint>
-      <datasheet>https://www.ckswitches.com/media/3130/ck_rk_datasheet.pdf</datasheet>
-      <description>Single Pole Single Throw (SPST) switch</description>
+    <comp ref="RegPwr1">
+      <value>CAN_PWR</value>
+      <footprint>Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</footprint>
+      <description>Solder Jumper, 2-pole, open</description>
       <fields>
-        <field name="PROD_ID">SWCH-21771</field>
+        <field name="LCSC"/>
+        <field name="LCSC#"/>
         <field name="Mfg Part#"/>
-        <field name="LCSC"/>
-        <field name="LCSC#">C843674</field>
-        <field name="Footprint">PCM_SparkFun-Switch:Push_SMD_4.2x3.2mm</field>
-        <field name="Datasheet">https://www.ckswitches.com/media/3130/ck_rk_datasheet.pdf</field>
-        <field name="Description">Single Pole Single Throw (SPST) switch</field>
+        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, open</field>
       </fields>
-      <libsource lib="PCM_SparkFun-Switch" part="SPST_Push_SMD_4.2x3.2mm_h2.5mm" description="Single Pole Single Throw (SPST) switch"/>
-      <property name="PROD_ID" value="SWCH-21771"/>
-      <property name="Mfg Part#" value=""/>
+      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
       <property name="LCSC" value=""/>
-      <property name="LCSC#" value="C843674"/>
+      <property name="LCSC#" value=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="SparkFun Momentary push switch lever button"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>defdf20e-2986-4151-b9fb-41c59a4cfabf</tstamps>
+      <tstamps>8b131fca-cb5c-4d1c-a7d5-3939f32dd755</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2048,267 +2291,101 @@
         </unit>
       </units>
     </comp>
-    <comp ref="SW2">
-      <value>SMD_4.2x3.2mm_h2.5mm</value>
-      <footprint>PCM_SparkFun-Switch:Push_SMD_4.2x3.2mm</footprint>
-      <datasheet>https://www.ckswitches.com/media/3130/ck_rk_datasheet.pdf</datasheet>
-      <description>Single Pole Single Throw (SPST) switch</description>
+    <comp ref="RN1">
+      <value>33</value>
+      <footprint>Resistor_SMD:R_Array_Concave_4x0402</footprint>
+      <description>4 resistor network, parallel topology</description>
       <fields>
-        <field name="PROD_ID">SWCH-21771</field>
         <field name="Mfg Part#"/>
-        <field name="LCSC"/>
-        <field name="LCSC#">C843674</field>
-        <field name="Footprint">PCM_SparkFun-Switch:Push_SMD_4.2x3.2mm</field>
-        <field name="Datasheet">https://www.ckswitches.com/media/3130/ck_rk_datasheet.pdf</field>
-        <field name="Description">Single Pole Single Throw (SPST) switch</field>
+        <field name="Footprint">Resistor_SMD:R_Array_Concave_4x0402</field>
+        <field name="Datasheet"/>
+        <field name="Description">4 resistor network, parallel topology</field>
       </fields>
-      <libsource lib="PCM_SparkFun-Switch" part="SPST_Push_SMD_4.2x3.2mm_h2.5mm" description="Single Pole Single Throw (SPST) switch"/>
-      <property name="PROD_ID" value="SWCH-21771"/>
+      <libsource lib="Device" part="R_Pack04" description="4 resistor network, parallel topology"/>
       <property name="Mfg Part#" value=""/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value="C843674"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="SparkFun Momentary push switch lever button"/>
+      <property name="ki_keywords" value="R network parallel topology isolated"/>
+      <property name="ki_fp_filters" value="DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6e6cf18c-0c72-4f2d-aa36-8cb01b9355f8</tstamps>
+      <tstamps>f07c900b-864b-4d63-a516-a7f7f1b35277</tstamps>
       <units>
         <unit name="A">
           <pins>
+            <pin num="8"/>
             <pin num="1"/>
+            <pin num="7"/>
             <pin num="2"/>
+            <pin num="6"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="4"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="TP_3v3">
-      <value>3v3</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
+    <comp ref="RN3">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_Array_Concave_4x0402</footprint>
+      <description>4 resistor network, parallel topology</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Resistor_SMD:R_Array_Concave_4x0402</field>
         <field name="Datasheet"/>
-        <field name="Description">test point</field>
+        <field name="Description">4 resistor network, parallel topology</field>
       </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <libsource lib="Device" part="R_Pack04" description="4 resistor network, parallel topology"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <property name="ki_keywords" value="R network parallel topology isolated"/>
+      <property name="ki_fp_filters" value="DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6cf4bd70-3f95-47b0-987e-8de988e3d216</tstamps>
+      <tstamps>52501ae8-6192-41cd-9e7c-4ef9705a393b</tstamps>
       <units>
         <unit name="A">
           <pins>
+            <pin num="8"/>
             <pin num="1"/>
+            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="4"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="TP_5v1">
-      <value>5v</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
+    <comp ref="RN4">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_Array_Concave_4x0402</footprint>
+      <description>4 resistor network, parallel topology</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Resistor_SMD:R_Array_Concave_4x0402</field>
         <field name="Datasheet"/>
-        <field name="Description">test point</field>
+        <field name="Description">4 resistor network, parallel topology</field>
       </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
+      <libsource lib="Device" part="R_Pack04" description="4 resistor network, parallel topology"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <property name="ki_keywords" value="R network parallel topology isolated"/>
+      <property name="ki_fp_filters" value="DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1c0b362c-ab6c-42bc-9484-7542fc81404f</tstamps>
+      <tstamps>8d1c3df5-3295-4e6f-90fe-63b9245209e2</tstamps>
       <units>
         <unit name="A">
           <pins>
+            <pin num="8"/>
             <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP_CS1">
-      <value>IMU CS</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>3548af9d-7336-4936-8a33-5be57d7ea80c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP_GND1">
-      <value>GND</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>eb52de9b-4705-45c5-af3f-d4c80951a321</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP_INT1">
-      <value>IMU INT1</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>88e810b9-0248-4353-aab4-dcff0f94a166</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP_INT2">
-      <value>IMU INT2</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>ad779c7c-c32c-4406-94ba-64b609de89b8</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP_SCL1">
-      <value>IMU SCL</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>8d1e9074-2769-49b2-92e4-aa0f348de0f3</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="TP_SDA1">
-      <value>IMU_SDA</value>
-      <footprint>TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</footprint>
-      <description>test point</description>
-      <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#"/>
-        <field name="Footprint">TestPoint:TestPoint_THTPad_1.0x1.0mm_Drill0.5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <libsource lib="Connector" part="TestPoint" description="test point"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value=""/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="exclude_from_bom"/>
-      <property name="ki_keywords" value="test point tp"/>
-      <property name="ki_fp_filters" value="Pin* Test*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1eea5f2c-ba47-434b-816a-811a9c5e3b05</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="4"/>
           </pins>
         </unit>
       </units>
@@ -2321,6 +2398,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C2913198</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">RF_Module:ESP32-S3-WROOM-1</field>
         <field name="Datasheet">https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf</field>
         <field name="Description">RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD</field>
@@ -2328,6 +2406,7 @@
       <libsource lib="RF_Module" part="ESP32-S3-WROOM-1" description="RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C2913198"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="RF Radio BT ESP ESP32-S3 Espressif onboard PCB antenna"/>
@@ -2389,6 +2468,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C51931514</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Sensor_Motion:LGA14L_2P5X3_STM</field>
         <field name="Datasheet">https://www.st.com/resource/en/datasheet/ism6hg256x.pdf</field>
         <field name="Description"/>
@@ -2396,6 +2476,7 @@
       <libsource lib="Sensor_Motion" part="ISM6HG256XTR" description=""/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C51931514"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -2425,12 +2506,13 @@
       </units>
     </comp>
     <comp ref="U3">
-      <value>SN65HVD230DR</value>
+      <value>SN65HVD232DR</value>
       <footprint>Symbol:D8-L</footprint>
       <datasheet>https://www.ti.com/lit/gpn/sn65hvd230</datasheet>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C30530</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Symbol:D8-L</field>
         <field name="Datasheet">https://www.ti.com/lit/gpn/sn65hvd230</field>
         <field name="Description"/>
@@ -2438,6 +2520,7 @@
       <libsource lib="Connector" part="SN65HVD230DR" description=""/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C30530"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="SN65HVD230DR"/>
@@ -2466,6 +2549,7 @@
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C2687968</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Transistor_Power_Module:DDA8_3P1X2P4_TEX-L</field>
         <field name="Datasheet">https://www.ti.com/lit/gpn/tps54360b-q1</field>
         <field name="Description"/>
@@ -2473,6 +2557,7 @@
       <libsource lib="Power_Management" part="TPS54360BQDDARQ1" description=""/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C2687968"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="TPS54360BQDDARQ1"/>
@@ -2496,59 +2581,60 @@
       </units>
     </comp>
     <comp ref="U5">
-      <value>AP2112K-3.3</value>
-      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
-      <datasheet>https://www.diodes.com/assets/Datasheets/AP2112.pdf</datasheet>
-      <description>600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5</description>
+      <value>TPSM33620S3QRDNRQ1</value>
+      <footprint>RDN0011B-MFG</footprint>
+      <datasheet>https://www.ti.com/lit/gpn/tpsm33620-q1</datasheet>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#">C22365427</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
-        <field name="Datasheet">https://www.diodes.com/assets/Datasheets/AP2112.pdf</field>
-        <field name="Description">600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">RDN0011B-MFG</field>
+        <field name="Datasheet">https://www.ti.com/lit/gpn/tpsm33620-q1</field>
+        <field name="Description"/>
       </fields>
-      <libsource lib="Regulator_Linear" part="AP2112K-3.3" description="600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value="C22365427"/>
+      <libsource lib="Regulator_Linear" part="TPSM33620S3QRDNRQ1" description=""/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
-      <property name="ki_keywords" value="linear regulator ldo fixed positive"/>
-      <property name="ki_fp_filters" value="SOT?23?5*"/>
+      <property name="ki_keywords" value="TPSM33620S3QRDNRQ1"/>
+      <property name="ki_fp_filters" value="RDN0011B-MFG"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d4c1ddff-65fe-49be-8074-bc5f1cb75104</tstamps>
+      <tstamps>872a32af-2d2e-4a28-afe4-d95dda4dfc05</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="1"/>
             <pin num="3"/>
+            <pin num="8"/>
             <pin num="2"/>
-            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="11"/>
+            <pin num="7"/>
             <pin num="5"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="9"/>
+            <pin num="10"/>
           </pins>
         </unit>
       </units>
     </comp>
-    <comp ref="U6">
-      <value>USBLC6-2P6</value>
-      <footprint>Package_TO_SOT_SMD:SOT-666</footprint>
+    <comp ref="U7">
+      <value>USBLC6-2SC6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6_Handsoldering</footprint>
       <datasheet>https://www.st.com/resource/en/datasheet/usblc6-2.pdf</datasheet>
-      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-666</description>
+      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</description>
       <fields>
-        <field name="LCSC"/>
-        <field name="LCSC#">C15999</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-666</field>
+        <field name="Mfg Part#"/>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6_Handsoldering</field>
         <field name="Datasheet">https://www.st.com/resource/en/datasheet/usblc6-2.pdf</field>
-        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-666</field>
+        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</field>
       </fields>
-      <libsource lib="Power_Protection" part="USBLC6-2P6" description="Very low capacitance ESD protection diode, 2 data-line, SOT-666"/>
-      <property name="LCSC" value=""/>
-      <property name="LCSC#" value="C15999"/>
+      <libsource lib="Power_Protection" part="USBLC6-2SC6" description="Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="usb ethernet video"/>
-      <property name="ki_fp_filters" value="SOT?666*"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8d912b2c-70a9-486b-a7e0-a44c56000b8c</tstamps>
+      <tstamps>39e44073-2492-4633-b5c7-f019740d4952</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2563,12 +2649,13 @@
       </units>
     </comp>
     <comp ref="XT30F1">
-      <value>Conn_01x02</value>
+      <value>XT30F</value>
       <footprint>Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical</footprint>
       <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C108769</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
@@ -2576,6 +2663,7 @@
       <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C108769"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2592,12 +2680,13 @@
       </units>
     </comp>
     <comp ref="XT30F2">
-      <value>Conn_01x02</value>
+      <value>XT30F</value>
       <footprint>Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical</footprint>
       <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C108769</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
@@ -2605,6 +2694,7 @@
       <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C108769"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2621,12 +2711,13 @@
       </units>
     </comp>
     <comp ref="XT30M1">
-      <value>Conn_01x02</value>
+      <value>XT30M</value>
       <footprint>Connector_AMASS:AMASS_XT30UPB-M_1x02_P5.0mm_Vertical</footprint>
       <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <fields>
         <field name="LCSC"/>
         <field name="LCSC#">C19268026</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint">Connector_AMASS:AMASS_XT30UPB-M_1x02_P5.0mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
@@ -2634,6 +2725,7 @@
       <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="LCSC" value=""/>
       <property name="LCSC#" value="C19268026"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2654,12 +2746,14 @@
       <description>Generic connector, single row, 01x04, script generated</description>
       <fields>
         <field name="LCSC#">C19268028</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x04, script generated</field>
       </fields>
       <libsource lib="Connector" part="Conn_01x04_Pin" description="Generic connector, single row, 01x04, script generated"/>
       <property name="LCSC#" value="C19268028"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_board"/>
@@ -2685,12 +2779,14 @@
       <description>Generic connector, single row, 01x04, script generated</description>
       <fields>
         <field name="LCSC#">C19268028</field>
+        <field name="Mfg Part#"/>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, single row, 01x04, script generated</field>
       </fields>
       <libsource lib="Connector" part="Conn_01x04_Pin" description="Generic connector, single row, 01x04, script generated"/>
       <property name="LCSC#" value="C19268028"/>
+      <property name="Mfg Part#" value=""/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Esp32 Can+IMU.kicad_sch"/>
       <property name="exclude_from_board"/>
@@ -2732,6 +2828,30 @@
         <pin num="4" name="Pin_4" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Connector" part="Conn_01x09_Pin">
+      <description>Generic connector, single row, 01x09, script generated</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x09_Pin</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x09, script generated</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Connector" part="SN65HVD230DR">
       <docs>https://www.ti.com/lit/gpn/sn65hvd230</docs>
       <footprints>
@@ -2755,23 +2875,6 @@
         <pin num="6" name="CANL" type="output"/>
         <pin num="7" name="CANH" type="output"/>
         <pin num="8" name="RS" type="input"/>
-      </pins>
-    </libpart>
-    <libpart lib="Connector" part="TestPoint">
-      <description>test point</description>
-      <footprints>
-        <fp>Pin*</fp>
-        <fp>Test*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">TP</field>
-        <field name="Value">TestPoint</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description">test point</field>
-      </fields>
-      <pins>
-        <pin num="1" name="1" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Connector" part="USB_C_Receptacle_USB2.0_16P">
@@ -2822,6 +2925,24 @@
       <pins>
         <pin num="1" name="Pin_1" type="passive"/>
         <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x03">
+      <description>Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x03</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Device" part="C_Small">
@@ -2918,6 +3039,33 @@
         <pin num="2" name="A" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Device" part="R_Pack04">
+      <description>4 resistor network, parallel topology</description>
+      <footprints>
+        <fp>DIP*</fp>
+        <fp>SOIC*</fp>
+        <fp>R*Array*Concave*</fp>
+        <fp>R*Array*Convex*</fp>
+        <fp>MSOP*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">RN</field>
+        <field name="Value">R_Pack04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">4 resistor network, parallel topology</field>
+      </fields>
+      <pins>
+        <pin num="1" name="R1.1" type="passive"/>
+        <pin num="2" name="R2.1" type="passive"/>
+        <pin num="3" name="R3.1" type="passive"/>
+        <pin num="4" name="R4.1" type="passive"/>
+        <pin num="5" name="R4.2" type="passive"/>
+        <pin num="6" name="R3.2" type="passive"/>
+        <pin num="7" name="R2.2" type="passive"/>
+        <pin num="8" name="R1.2" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Device" part="R_US">
       <description>Resistor, US symbol</description>
       <footprints>
@@ -2950,6 +3098,26 @@
       <pins>
         <pin num="1" name="A" type="passive"/>
         <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LED" part="WS2812B-2020">
+      <description>RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA</description>
+      <docs>https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf</docs>
+      <footprints>
+        <fp>LED*WS2812*-2020_PLCC4*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">WS2812B-2020</field>
+        <field name="Footprint">LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm</field>
+        <field name="Datasheet">https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf</field>
+        <field name="Description">RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA</field>
+      </fields>
+      <pins>
+        <pin num="1" name="DOUT" type="output"/>
+        <pin num="2" name="VSS" type="power_in"/>
+        <pin num="3" name="DIN" type="input"/>
+        <pin num="4" name="VDD" type="power_in"/>
       </pins>
     </libpart>
     <libpart lib="Mechanical" part="MountingHole_Pad">
@@ -3030,23 +3198,6 @@
         <pin num="2" name="A" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="PCM_SparkFun-Switch" part="SPST_Push_SMD_4.2x3.2mm_h2.5mm">
-      <description>Single Pole Single Throw (SPST) switch</description>
-      <docs>https://www.ckswitches.com/media/3130/ck_rk_datasheet.pdf</docs>
-      <fields>
-        <field name="Reference">SW</field>
-        <field name="Value">SMD_4.2x3.2mm_h2.5mm</field>
-        <field name="Footprint">PCM_SparkFun-Switch:Push_SMD_4.2x3.2mm</field>
-        <field name="Datasheet">https://www.ckswitches.com/media/3130/ck_rk_datasheet.pdf</field>
-        <field name="Description">Single Pole Single Throw (SPST) switch</field>
-        <field name="PROD_ID">SWCH-21771</field>
-        <field name="Mfg Part#"/>
-      </fields>
-      <pins>
-        <pin num="1" name="1" type="passive"/>
-        <pin num="2" name="2" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="Power_Management" part="TPS54360BQDDARQ1">
       <docs>https://www.ti.com/lit/gpn/tps54360b-q1</docs>
       <footprints>
@@ -3073,18 +3224,18 @@
         <pin num="EPAD" name="EPAD" type="power_in"/>
       </pins>
     </libpart>
-    <libpart lib="Power_Protection" part="USBLC6-2P6">
-      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-666</description>
+    <libpart lib="Power_Protection" part="USBLC6-2SC6">
+      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</description>
       <docs>https://www.st.com/resource/en/datasheet/usblc6-2.pdf</docs>
       <footprints>
-        <fp>SOT?666*</fp>
+        <fp>SOT?23*</fp>
       </footprints>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">USBLC6-2P6</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-666</field>
+        <field name="Value">USBLC6-2SC6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
         <field name="Datasheet">https://www.st.com/resource/en/datasheet/usblc6-2.pdf</field>
-        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-666</field>
+        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</field>
       </fields>
       <pins>
         <pin num="1" name="I/O1" type="passive"/>
@@ -3152,25 +3303,30 @@
         <pin num="41" name="GND" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="Regulator_Linear" part="AP2112K-3.3">
-      <description>600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5</description>
-      <docs>https://www.diodes.com/assets/Datasheets/AP2112.pdf</docs>
+    <libpart lib="Regulator_Linear" part="TPSM33620S3QRDNRQ1">
+      <docs>https://www.ti.com/lit/gpn/tpsm33620-q1</docs>
       <footprints>
-        <fp>SOT?23?5*</fp>
+        <fp>RDN0011B-MFG</fp>
       </footprints>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">AP2112K-3.3</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
-        <field name="Datasheet">https://www.diodes.com/assets/Datasheets/AP2112.pdf</field>
-        <field name="Description">600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5</field>
+        <field name="Value">TPSM33620S3QRDNRQ1</field>
+        <field name="Footprint">RDN0011B-MFG</field>
+        <field name="Datasheet">https://www.ti.com/lit/gpn/tpsm33620-q1</field>
+        <field name="Description"/>
       </fields>
       <pins>
-        <pin num="1" name="VIN" type="power_in"/>
-        <pin num="2" name="GND" type="power_in"/>
-        <pin num="3" name="EN" type="input"/>
-        <pin num="4" name="NC" type="no_connect"/>
-        <pin num="5" name="VOUT" type="power_out"/>
+        <pin num="1" name="PGOOD" type="open_collector"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="VIN" type="power_in"/>
+        <pin num="4" name="VOUT" type="power_in"/>
+        <pin num="5" name="SW" type="no_connect"/>
+        <pin num="6" name="SW" type="no_connect"/>
+        <pin num="7" name="BOOT" type="no_connect"/>
+        <pin num="8" name="VCC" type="power_in"/>
+        <pin num="9" name="FB" type="input"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="MODE_SYNC" type="input"/>
       </pins>
     </libpart>
     <libpart lib="Sensor_Motion" part="ISM6HG256XTR">
@@ -3218,6 +3374,9 @@
     <library logical="Jumper">
       <uri>${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym</uri>
     </library>
+    <library logical="LED">
+      <uri>${KICAD10_SYMBOL_DIR}/LED.kicad_sym</uri>
+    </library>
     <library logical="Mechanical">
       <uri>${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym</uri>
     </library>
@@ -3229,9 +3388,6 @@
     </library>
     <library logical="PCM_SparkFun-LED">
       <uri>${KICAD10_3RD_PARTY}/symbols/com_github_sparkfun_SparkFun-KiCad-Libraries/SparkFun-LED.kicad_sym</uri>
-    </library>
-    <library logical="PCM_SparkFun-Switch">
-      <uri>${KICAD10_3RD_PARTY}/symbols/com_github_sparkfun_SparkFun-KiCad-Libraries/SparkFun-Switch.kicad_sym</uri>
     </library>
     <library logical="Power_Management">
       <uri>${KICAD10_SYMBOL_DIR}/Power_Management.kicad_sym</uri>
@@ -3251,88 +3407,124 @@
   </libraries>
   <nets>
     <net code="1" name="+3.3V" class="Default">
-      <node ref="Boot1" pin="2" pintype="passive"/>
       <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C12" pin="2" pintype="passive"/>
       <node ref="C13" pin="1" pintype="passive"/>
-      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="D2" pin="4" pinfunction="VDD_4" pintype="power_in"/>
       <node ref="J11" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R18" pin="1" pintype="passive"/>
       <node ref="R19" pin="2" pintype="passive"/>
       <node ref="R22" pin="2" pintype="passive"/>
-      <node ref="Reset1" pin="1" pintype="passive"/>
-      <node ref="TP_3v3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="3V3_2" pintype="power_in"/>
       <node ref="U2" pin="5" pinfunction="VDDIO_5" pintype="power_in"/>
       <node ref="U2" pin="8" pinfunction="VDD_8" pintype="power_in"/>
       <node ref="U3" pin="3" pinfunction="VCC_3" pintype="power_in"/>
-      <node ref="U5" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
+      <node ref="U5" pin="4" pinfunction="VOUT_4" pintype="power_in"/>
+      <node ref="U5" pin="9" pinfunction="FB_9" pintype="input"/>
     </net>
     <net code="2" name="+5V" class="Default">
       <node ref="C11" pin="2" pintype="passive"/>
-      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
       <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D6" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="J4" pin="2" pintype="passive"/>
-      <node ref="J5" pin="2" pintype="passive"/>
-      <node ref="J6" pin="2" pintype="passive"/>
+      <node ref="D9" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J10" pin="2" pintype="passive"/>
+      <node ref="J12" pin="2" pintype="passive"/>
+      <node ref="J13" pin="2" pintype="passive"/>
+      <node ref="J14" pin="2" pintype="passive"/>
+      <node ref="J15" pin="2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J7" pin="2" pintype="passive"/>
       <node ref="J8" pin="2" pintype="passive"/>
       <node ref="J9" pin="2" pintype="passive"/>
-      <node ref="TP_5v1" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U5" pin="1" pinfunction="VIN_1" pintype="power_in"/>
-      <node ref="U5" pin="3" pinfunction="EN_3" pintype="input"/>
-      <node ref="U6" pin="5" pinfunction="VBUS_5" pintype="passive"/>
-    </net>
-    <net code="7" name="AD2_1" class="Default">
-      <node ref="JP3" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="R16" pin="1" pintype="passive"/>
-      <node ref="U1" pin="38" pinfunction="IO2_38" pintype="bidirectional"/>
+      <node ref="RegPwr1" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="VIN_3" pintype="power_in"/>
     </net>
-    <net code="8" name="ADC_1" class="Default">
-      <node ref="JP2" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R15" pin="1" pintype="passive"/>
-      <node ref="U1" pin="39" pinfunction="IO1_39" pintype="bidirectional"/>
+    <net code="3" name="+USB_5v" class="Default">
+      <node ref="D9" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J17" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J17" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J17" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J17" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="U7" pin="5" pinfunction="VBUS_5" pintype="passive"/>
     </net>
-    <net code="9" name="ADC_3" class="Default">
-      <node ref="JP4" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R17" pin="1" pintype="passive"/>
-      <node ref="U1" pin="15" pinfunction="IO3_15" pintype="bidirectional"/>
+    <net code="19" name="3v3_EN" class="Default">
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="EN_2" pintype="input"/>
     </net>
-    <net code="10" name="CANH" class="Default">
+    <net code="20" name="ADC1_CH0" class="Default">
+      <node ref="RN3" pin="6" pinfunction="R3.2_6" pintype="passive"/>
+      <node ref="RN4" pin="3" pinfunction="R3.1_3" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="IO5_5" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="ADC1_CH1" class="Default">
+      <node ref="RN3" pin="5" pinfunction="R4.2_5" pintype="passive"/>
+      <node ref="RN4" pin="4" pinfunction="R4.1_4" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="IO4_4" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="ADC1_CH5" class="Default">
+      <node ref="RN3" pin="7" pinfunction="R2.2_7" pintype="passive"/>
+      <node ref="RN4" pin="2" pinfunction="R2.1_2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="IO6_6" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="ADC1_CH6" class="Default">
+      <node ref="RN3" pin="8" pinfunction="R1.2_8" pintype="passive"/>
+      <node ref="RN4" pin="1" pinfunction="R1.1_1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="IO7_7" pintype="bidirectional"/>
+    </net>
+    <net code="24" name="BOOT" class="Default">
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="J3" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U1" pin="27" pinfunction="IO0_27" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="CAN+" class="CAN,Default">
       <node ref="CAN_TERM1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="U3" pin="7" pinfunction="CANH_7" pintype="output"/>
     </net>
-    <net code="11" name="CANL" class="Default">
+    <net code="26" name="CAN-" class="CAN,Default">
       <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="J2" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U3" pin="6" pinfunction="CANL_6" pintype="output"/>
     </net>
-    <net code="12" name="CAN_D" class="Default">
-      <node ref="CAND1" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="27" name="CAN_D" class="Default">
+      <node ref="J3" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U1" pin="9" pinfunction="IO16_9" pintype="bidirectional"/>
       <node ref="U3" pin="1" pinfunction="D_1" pintype="input"/>
     </net>
-    <net code="13" name="CAN_R" class="Default">
-      <node ref="CANR1" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="28" name="CAN_R" class="Default">
+      <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="IO17_10" pintype="bidirectional"/>
       <node ref="U3" pin="4" pinfunction="R_4" pintype="input"/>
     </net>
-    <net code="14" name="CS" class="Default">
-      <node ref="TP_CS1" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="29" name="CS" class="Default">
+      <node ref="J5" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="IO21_23" pintype="bidirectional"/>
       <node ref="U2" pin="12" pinfunction="CS_12" pintype="input"/>
     </net>
-    <net code="15" name="FB" class="Default">
+    <net code="30" name="FAULT" class="Default">
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="U1" pin="39" pinfunction="IO1_39" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="FB" class="Default">
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U4" pin="5" pinfunction="FB_5" pintype="input"/>
     </net>
-    <net code="16" name="GND" class="Default">
+    <net code="32" name="GND" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C11" pin="1" pintype="passive"/>
@@ -3340,118 +3532,177 @@
       <node ref="C13" pin="2" pintype="passive"/>
       <node ref="C14" pin="1" pintype="passive"/>
       <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="VSS_2" pintype="power_in"/>
       <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D6" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D8" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="D_TVS1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_TVS1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="H1" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H4" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="J1" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="J10" pin="3" pintype="passive"/>
       <node ref="J11" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
-      <node ref="J12" pin="A1" pinfunction="GND_A1" pintype="passive"/>
-      <node ref="J12" pin="A12" pinfunction="GND_A12" pintype="passive"/>
-      <node ref="J12" pin="B1" pinfunction="GND_B1" pintype="passive"/>
-      <node ref="J12" pin="B12" pinfunction="GND_B12" pintype="passive"/>
-      <node ref="J12" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J12" pin="3" pintype="passive"/>
+      <node ref="J13" pin="3" pintype="passive"/>
+      <node ref="J14" pin="3" pintype="passive"/>
+      <node ref="J15" pin="3" pintype="passive"/>
+      <node ref="J17" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J17" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J17" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J17" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J17" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
       <node ref="J2" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
-      <node ref="J4" pin="3" pintype="passive"/>
-      <node ref="J5" pin="3" pintype="passive"/>
-      <node ref="J6" pin="3" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J5" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J7" pin="3" pintype="passive"/>
       <node ref="J8" pin="3" pintype="passive"/>
       <node ref="J9" pin="3" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
-      <node ref="R7" pin="2" pintype="passive"/>
-      <node ref="R8" pin="2" pintype="passive"/>
-      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="TP_GND1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="RN3" pin="1" pinfunction="R1.1_1" pintype="passive"/>
+      <node ref="RN3" pin="2" pinfunction="R2.1_2" pintype="passive"/>
+      <node ref="RN3" pin="3" pinfunction="R3.1_3" pintype="passive"/>
+      <node ref="RN3" pin="4" pinfunction="R4.1_4" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="GND_1" pintype="power_in"/>
       <node ref="U1" pin="40" pinfunction="GND_40" pintype="passive"/>
       <node ref="U1" pin="41" pinfunction="GND_41" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="SDX_2" pintype="input"/>
+      <node ref="U2" pin="3" pinfunction="SCX_3" pintype="input"/>
       <node ref="U2" pin="6" pinfunction="GND_6" pintype="power_in"/>
       <node ref="U2" pin="7" pinfunction="GND_7" pintype="power_in"/>
       <node ref="U3" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U3" pin="8" pinfunction="RS_8" pintype="input"/>
       <node ref="U4" pin="7" pinfunction="GND_7" pintype="power_in"/>
       <node ref="U4" pin="EPAD" pinfunction="EPAD_EPAD" pintype="power_in"/>
-      <node ref="U5" pin="2" pinfunction="GND_2" pintype="power_in"/>
-      <node ref="U6" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U5" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U5" pin="11" pinfunction="MODE_SYNC_11" pintype="input"/>
+      <node ref="U7" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="XT30F1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="XT30F2" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="XT30M1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="17" name="INT1" class="Default">
-      <node ref="TP_INT1" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="33" name="INT1" class="Default">
+      <node ref="J5" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
       <node ref="U1" pin="31" pinfunction="IO38_31" pintype="bidirectional"/>
       <node ref="U2" pin="4" pinfunction="INT1_4" pintype="output"/>
     </net>
-    <net code="18" name="INT2" class="Default">
-      <node ref="TP_INT2" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="34" name="INT2" class="Default">
+      <node ref="J5" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
       <node ref="U1" pin="32" pinfunction="IO39_32" pintype="bidirectional"/>
       <node ref="U2" pin="9" pinfunction="INT2_9" pintype="output"/>
     </net>
-    <net code="19" name="PWM_1" class="Default">
-      <node ref="R12" pin="1" pintype="passive"/>
-      <node ref="U1" pin="4" pinfunction="IO4_4" pintype="bidirectional"/>
+    <net code="35" name="PWM_1" class="Default">
+      <node ref="RN1" pin="7" pinfunction="R2.2_7" pintype="passive"/>
+      <node ref="U1" pin="22" pinfunction="IO14_22" pintype="bidirectional"/>
     </net>
-    <net code="20" name="PWM_2" class="Default">
-      <node ref="R13" pin="1" pintype="passive"/>
-      <node ref="U1" pin="5" pinfunction="IO5_5" pintype="bidirectional"/>
+    <net code="36" name="PWM_2" class="Default">
+      <node ref="RN1" pin="8" pinfunction="R1.2_8" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="IO13_21" pintype="bidirectional"/>
     </net>
-    <net code="21" name="PWM_3" class="Default">
-      <node ref="R14" pin="1" pintype="passive"/>
-      <node ref="U1" pin="6" pinfunction="IO6_6" pintype="bidirectional"/>
+    <net code="37" name="PWM_3" class="Default">
+      <node ref="RN1" pin="6" pinfunction="R3.2_6" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="IO12_20" pintype="bidirectional"/>
     </net>
-    <net code="22" name="SCL" class="Default">
-      <node ref="TP_SCL1" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="38" name="PWM_4" class="Default">
+      <node ref="RN1" pin="5" pinfunction="R4.2_5" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="IO11_19" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="RESET" class="Default">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="EN_3" pintype="input"/>
+    </net>
+    <net code="40" name="RGB_1" class="Default">
+      <node ref="D2" pin="3" pinfunction="DIN_3" pintype="input"/>
+      <node ref="U1" pin="8" pinfunction="IO15_8" pintype="bidirectional"/>
+    </net>
+    <net code="41" name="SCL" class="Default">
+      <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U1" pin="29" pinfunction="IO36_29" pintype="bidirectional"/>
       <node ref="U2" pin="13" pinfunction="SCL_13" pintype="input"/>
     </net>
-    <net code="23" name="SCL0" class="Default">
+    <net code="42" name="SCL0" class="Default">
       <node ref="J11" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="R18" pin="2" pintype="passive"/>
       <node ref="U1" pin="17" pinfunction="IO9_17" pintype="bidirectional"/>
     </net>
-    <net code="24" name="SDA" class="Default">
-      <node ref="TP_SDA1" pin="1" pinfunction="1_1" pintype="passive"/>
+    <net code="43" name="SDA" class="Default">
+      <node ref="J5" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U1" pin="28" pinfunction="IO35_28" pintype="bidirectional"/>
       <node ref="U2" pin="14" pinfunction="SDA_14" pintype="bidirectional"/>
     </net>
-    <net code="25" name="SDA0" class="Default">
+    <net code="44" name="SDA0" class="Default">
       <node ref="J11" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="R19" pin="1" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="IO8_12" pintype="bidirectional"/>
     </net>
-    <net code="26" name="SDO/TA0" class="Default">
+    <net code="45" name="SDO/TA0" class="Default">
+      <node ref="J5" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="U1" pin="30" pinfunction="IO37_30" pintype="bidirectional"/>
       <node ref="U2" pin="1" pinfunction="SDO/TA0_1" pintype="output"/>
     </net>
-    <net code="27" name="USB_D+" class="Default">
+    <net code="46" name="STATUS" class="Default">
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="U1" pin="38" pinfunction="IO2_38" pintype="bidirectional"/>
+    </net>
+    <net code="47" name="UART0RX" class="Default">
+      <node ref="J3" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
+      <node ref="U1" pin="36" pinfunction="RXD0_36" pintype="bidirectional"/>
+    </net>
+    <net code="48" name="UART0TX" class="Default">
+      <node ref="J3" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+      <node ref="U1" pin="37" pinfunction="TXD0_37" pintype="bidirectional"/>
+    </net>
+    <net code="49" name="UART1RX" class="Default">
+      <node ref="J4" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="U1" pin="34" pinfunction="IO41_34" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="UART1TX" class="Default">
+      <node ref="J4" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="U1" pin="35" pinfunction="IO42_35" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="USB_D+" class="Default">
       <node ref="U1" pin="14" pinfunction="USB_D+_14" pintype="bidirectional"/>
-      <node ref="U6" pin="4" pinfunction="I/O2_4" pintype="passive"/>
+      <node ref="U7" pin="4" pinfunction="I/O2_4" pintype="passive"/>
     </net>
-    <net code="28" name="USB_D-" class="Default">
+    <net code="52" name="USB_D-" class="Default">
       <node ref="U1" pin="13" pinfunction="USB_D-_13" pintype="bidirectional"/>
-      <node ref="U6" pin="6" pinfunction="I/O1_6" pintype="passive"/>
+      <node ref="U7" pin="6" pinfunction="I/O1_6" pintype="passive"/>
     </net>
-    <net code="29" name="VBUS" class="Default">
+    <net code="53" name="VBUS" class="HV">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="D7" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
       <node ref="U4" pin="2" pinfunction="VIN_2" pintype="power_in"/>
+    </net>
+    <net code="54" name="VIN" class="Default">
+      <node ref="D_TVS1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="XT30F1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="XT30F2" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="XT30M1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
   </nets>
 </export>

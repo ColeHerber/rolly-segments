@@ -1,12 +1,12 @@
 #pragma once
 
-// IMU - ISM330BX on SPI2 (FSPI)
+// IMU - ISM330BX or ISM6HG256X on SPI2 (FSPI); selected by build environment.
 #define IMU_MOSI   35
 #define IMU_MISO   37
 #define IMU_SCK    36
 #define IMU_CS     21
 #define IMU_INT1   38   // data-ready interrupt
-#define IMU_INT2   39   // FIFO watermark interrupt
+#define IMU_INT2   39   // high-g accelerometer data-ready interrupt
 
 // CAN — SN65HVD230 via ESP32 TWAI peripheral
 #define CAN_TX     16

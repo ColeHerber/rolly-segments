@@ -7,7 +7,7 @@
 		(at 0 -0.5 0)
 		(unlocked yes)
 		(layer "B.Fab")
-		(uuid "2fa49069-7569-4076-ab94-f0182307578b")
+		(uuid "617755b1-9060-43d5-b763-30c855d5b77c")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 		(at 0 1 0)
 		(unlocked yes)
 		(layer "B.Fab")
-		(uuid "8f589e49-cd9f-4c9e-a491-0f65eb7b5e01")
+		(uuid "41a85c78-5104-4e98-8fff-104d733919d4")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "eba9ff70-088f-42fc-9a1f-2e9aa2225f51")
+		(uuid "fd0e04b8-4d2c-4567-8149-c43659cc1257")
 		(effects
 			(font
 				(size 1 1)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9bdba5cd-6fde-48ef-8764-3316a7761cc0")
+		(uuid "33b2aa80-4f0c-4600-85f3-2da3fb1a7b35")
 		(effects
 			(font
 				(size 1 1)
@@ -59,7 +59,7 @@
 		(at 0 2.5 0)
 		(unlocked yes)
 		(layer "B.SilkS")
-		(uuid "1e60601b-f5ce-44e4-9dcc-88c746c2fc43")
+		(uuid "a057c39f-529a-45dc-a144-18ad8dc4030e")
 		(effects
 			(font
 				(size 1 1)
@@ -68,7 +68,7 @@
 		)
 	)
 	(pad "1" smd circle
-		(at -10.16 -2.5)
+		(at -10.16 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -83,10 +83,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "33250793-f53f-463d-b011-8242c04f8b78")
+		(uuid "e3595933-6d4e-4f05-9376-50abafaa1e47")
 	)
 	(pad "2" smd circle
-		(at -7.62 -2.5)
+		(at -7.62 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -101,10 +101,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "d245df62-941f-46f8-b506-a5fd1d7168a4")
+		(uuid "7b45e04b-9539-4664-ae09-d5d101588ab3")
 	)
 	(pad "3" smd circle
-		(at -5.08 -2.5)
+		(at -5.08 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -119,10 +119,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "3038bb4f-854f-4abc-8f49-48d8a71f0faa")
+		(uuid "8bcccd8a-8004-4f93-a060-1571a874c5ab")
 	)
 	(pad "4" smd circle
-		(at -2.54 -2.5)
+		(at -2.54 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -137,10 +137,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "48314225-f129-4f06-b315-55e702328040")
+		(uuid "e7b7abdd-e780-43cb-8f8e-5a1615d569d2")
 	)
 	(pad "5" smd circle
-		(at 0 -2.5)
+		(at 0 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -155,10 +155,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "a6981661-0b8c-4942-872e-7e2ac1a82e24")
+		(uuid "743012ad-28e2-4529-aee3-cc21ff62f636")
 	)
 	(pad "6" smd circle
-		(at 2.54 -2.5)
+		(at 2.54 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -173,10 +173,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "7a0b06aa-86da-4996-abfb-7a90b5260cf1")
+		(uuid "04a09dcb-4852-4e73-b154-65ea3297bd3b")
 	)
 	(pad "7" smd circle
-		(at 5.08 -2.5)
+		(at 5.08 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -191,10 +191,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "b591aba2-aaea-4c6e-9e24-6a5330935a03")
+		(uuid "884d3a8c-91a7-468d-836e-e823a44a0979")
 	)
 	(pad "8" smd circle
-		(at 7.62 -2.5)
+		(at 7.62 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -209,10 +209,10 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "03d96f8b-7a8f-4e3c-a02a-69a757160dae")
+		(uuid "a7dfce42-cecf-4821-a8d1-3c3ae5b7c669")
 	)
 	(pad "9" smd circle
-		(at 10.16 -2.5)
+		(at 10.16 0)
 		(size 1.5 1.5)
 		(property pad_prop_testpoint)
 		(layers "B.Cu" "B.Mask")
@@ -227,7 +227,7 @@
 			(allow_two_segments yes)
 			(prefer_zone_connections yes)
 		)
-		(uuid "9d7806d9-e148-4eea-b488-f853260df6ee")
+		(uuid "8bf281a5-6a8e-4873-8b3a-f1bb32dbc7a8")
 	)
 	(embedded_fonts no)
 )

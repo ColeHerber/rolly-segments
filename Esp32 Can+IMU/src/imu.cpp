@@ -4,23 +4,41 @@
 #include <Arduino.h>
 #include <SPI.h>
 
-// Register map - ISM330BX family.
+// Shared primary-interface register map. The supported IMUs use the same
+// control addresses, but have different identities and accelerometer ordering.
 namespace reg {
-    constexpr uint8_t IF_CFG      = 0x03;  // interface config
-    constexpr uint8_t INT1_CTRL   = 0x0D;  // interrupt routing
-    constexpr uint8_t INT2_CTRL   = 0x0E;
-    constexpr uint8_t WHO_AM_I    = 0x0F;
-    constexpr uint8_t CTRL1       = 0x10;  // accel ODR / op-mode
-    constexpr uint8_t CTRL2       = 0x11;  // gyro ODR / full-scale
-    constexpr uint8_t CTRL3       = 0x12;  // BDU, IF_INC, SW_RESET
-    constexpr uint8_t CTRL6       = 0x15;  // gyro full-scale
-    constexpr uint8_t CTRL8       = 0x17;  // accel full-scale
-    constexpr uint8_t STATUS_REG  = 0x1E;  // bit0=XLDA, bit1=GDA
-    constexpr uint8_t OUTX_L_G    = 0x22;  // gyro XYZ (6 bytes)
-    constexpr uint8_t OUTZ_L_A    = 0x28;  // accel ZYX (6 bytes)
+    constexpr uint8_t INT1_CTRL     = 0x0D;  // interrupt routing
+    constexpr uint8_t INT2_CTRL     = 0x0E;
+    constexpr uint8_t WHO_AM_I      = 0x0F;
+    constexpr uint8_t CTRL1         = 0x10;  // accel ODR / op-mode
+    constexpr uint8_t CTRL2        = 0x11;  // gyro ODR / full-scale
+    constexpr uint8_t CTRL3         = 0x12;  // BDU, IF_INC, SW_RESET
+    constexpr uint8_t CTRL6         = 0x15;  // gyro full-scale + LPF1 bandwidth select
+    constexpr uint8_t CTRL7         = 0x16;  // gyro LPF1 enable + high-g DRDY routing
+    constexpr uint8_t CTRL8         = 0x17;  // accel full-scale + LPF2/HPF bandwidth select
+    constexpr uint8_t CTRL9         = 0x18;  // accel LPF2/HPF enable + path select
+    constexpr uint8_t OUTX_L_G      = 0x22;  // gyro XYZ (6 bytes)
+    constexpr uint8_t OUTA_FIRST    = 0x28;  // six accel bytes; order is model-specific
+    constexpr uint8_t OUTHG_FIRST   = 0x34;  // six high-g accel bytes, X,Y,Z order (ISM6HG256X only)
+    constexpr uint8_t CTRL2_XL_HG   = 0x4D;  // high-g accel self-test (ISM6HG256X only)
+    constexpr uint8_t CTRL1_XL_HG   = 0x4E;  // high-g accel enable/ODR/full-scale (ISM6HG256X only)
 }
 
+#ifndef IMU_TARGET_ISM6HG256X
+#define IMU_TARGET_ISM6HG256X 0
+#endif
+
+#if IMU_TARGET_ISM6HG256X
+constexpr uint8_t WHO_AM_I_EXPECTED = 0x73;
+// ISM6HG256X requires CTRL6 bit 3 set; FS_G[2:0]=100 selects +/-2000 dps.
+constexpr uint8_t GYRO_CTRL6_VALUE = 0x0C;
+constexpr char IMU_MODEL_NAME[] = "ISM6HG256X";
+#else
 constexpr uint8_t WHO_AM_I_EXPECTED = 0x71;
+// ISM330BX FS_G[3:0]=0100 selects +/-2000 dps.
+constexpr uint8_t GYRO_CTRL6_VALUE = 0x04;
+constexpr char IMU_MODEL_NAME[] = "ISM330BX";
+#endif
 
 #ifndef IMU_SPI_DEBUG
 #define IMU_SPI_DEBUG 0
@@ -34,213 +52,19 @@ constexpr uint8_t WHO_AM_I_EXPECTED = 0x71;
 #define IMU_SPI_SCOPE_LOOP_COUNT 300
 #endif
 
-#ifndef IMU_SPI_IFCFG_TEST
-#define IMU_SPI_IFCFG_TEST 0
-#endif
-
-#ifndef IMU_SPI_CS_LOW_HOLD_MS
-#define IMU_SPI_CS_LOW_HOLD_MS 0
-#endif
-
 // Accel sensitivity for ±8g: 0.244 mg/LSB
 constexpr float ACCEL_SCALE = 0.000244f;
 // Gyro sensitivity for ±2000 dps: 70 mdps/LSB
 constexpr float GYRO_SCALE = 0.070f;
+// High-g accel sensitivity for ±256g: 10.417 mg/LSB (ISM6HG256X only)
+constexpr float HG_ACCEL_SCALE = 0.010417f;
 constexpr uint32_t IMU_SPI_HZ = 1000000;
-constexpr uint8_t ISM330BX_I2C_ADDR_LOW = 0x6A;
-constexpr uint8_t ISM330BX_I2C_ADDR_HIGH = 0x6B;
-constexpr uint16_t BITBANG_I2C_DELAY_US = 20;
 constexpr uint16_t BITBANG_SPI_EDGE_DELAY_US = 25;
-constexpr uint8_t IF_CFG_I2C_I3C_DISABLE = 0x01;
-constexpr uint8_t IF_CFG_SIM_3WIRE = 0x04;
 
 static SPIClass imuSpi(FSPI);
 static uint8_t  whoAmIByte = 0x00;
 static bool     initOk = false;
-static bool     useI2c = false;
-static uint8_t  i2cAddr = ISM330BX_I2C_ADDR_LOW;
 static uint8_t  spiMode = SPI_MODE3;
-
-static void applyI2cAddressBias() {
-    // SDO/TA0 selects the I2C address. Keep it biased while using I2C fallback.
-    pinMode(IMU_MISO, i2cAddr == ISM330BX_I2C_ADDR_HIGH ? INPUT_PULLUP : INPUT_PULLDOWN);
-}
-
-static void i2cDelay() {
-    delayMicroseconds(BITBANG_I2C_DELAY_US);
-}
-
-static void i2cRelease(uint8_t pin) {
-    pinMode(pin, INPUT_PULLUP);
-}
-
-static void i2cLow(uint8_t pin) {
-    digitalWrite(pin, LOW);
-    pinMode(pin, OUTPUT);
-}
-
-static void i2cStart() {
-    i2cRelease(IMU_MOSI);  // SDA
-    i2cRelease(IMU_SCK);   // SCL
-    i2cDelay();
-    i2cLow(IMU_MOSI);
-    i2cDelay();
-    i2cLow(IMU_SCK);
-    i2cDelay();
-}
-
-static void i2cStop() {
-    i2cLow(IMU_MOSI);
-    i2cDelay();
-    i2cRelease(IMU_SCK);
-    i2cDelay();
-    i2cRelease(IMU_MOSI);
-    i2cDelay();
-}
-
-static bool i2cWriteByte(uint8_t byte) {
-    for (uint8_t mask = 0x80; mask != 0; mask >>= 1) {
-        if (byte & mask) {
-            i2cRelease(IMU_MOSI);
-        } else {
-            i2cLow(IMU_MOSI);
-        }
-        i2cDelay();
-        i2cRelease(IMU_SCK);
-        i2cDelay();
-        i2cLow(IMU_SCK);
-    }
-
-    i2cRelease(IMU_MOSI);
-    i2cDelay();
-    i2cRelease(IMU_SCK);
-    i2cDelay();
-    const bool ack = digitalRead(IMU_MOSI) == LOW;
-    i2cLow(IMU_SCK);
-    i2cDelay();
-    return ack;
-}
-
-static uint8_t i2cReadByte(bool ack) {
-    uint8_t byte = 0;
-    i2cRelease(IMU_MOSI);
-    for (uint8_t i = 0; i < 8; i++) {
-        byte <<= 1;
-        i2cRelease(IMU_SCK);
-        i2cDelay();
-        if (digitalRead(IMU_MOSI)) byte |= 1;
-        i2cLow(IMU_SCK);
-        i2cDelay();
-    }
-
-    if (ack) {
-        i2cLow(IMU_MOSI);
-    } else {
-        i2cRelease(IMU_MOSI);
-    }
-    i2cDelay();
-    i2cRelease(IMU_SCK);
-    i2cDelay();
-    i2cLow(IMU_SCK);
-    i2cRelease(IMU_MOSI);
-    return byte;
-}
-
-static bool i2cReadBurst(uint8_t addr, uint8_t reg, uint8_t* buf, uint8_t len, bool biasAddressPin = true) {
-    digitalWrite(IMU_CS, HIGH);
-    pinMode(IMU_CS, OUTPUT);
-    if (biasAddressPin) {
-        applyI2cAddressBias();
-    }
-
-    i2cStart();
-    if (!i2cWriteByte(addr << 1)) {
-        i2cStop();
-        return false;
-    }
-    if (!i2cWriteByte(reg)) {
-        i2cStop();
-        return false;
-    }
-    i2cStart();
-    if (!i2cWriteByte((addr << 1) | 1)) {
-        i2cStop();
-        return false;
-    }
-    for (uint8_t i = 0; i < len; i++) {
-        buf[i] = i2cReadByte(i + 1 < len);
-    }
-    i2cStop();
-    return true;
-}
-
-static bool i2cReadReg(uint8_t addr, uint8_t reg, uint8_t& value, bool biasAddressPin = true) {
-    return i2cReadBurst(addr, reg, &value, 1, biasAddressPin);
-}
-
-static bool i2cWriteReg(uint8_t addr, uint8_t reg, uint8_t value) {
-    digitalWrite(IMU_CS, HIGH);
-    pinMode(IMU_CS, OUTPUT);
-    applyI2cAddressBias();
-
-    i2cStart();
-    if (!i2cWriteByte(addr << 1)) {
-        i2cStop();
-        return false;
-    }
-    if (!i2cWriteByte(reg)) {
-        i2cStop();
-        return false;
-    }
-    if (!i2cWriteByte(value)) {
-        i2cStop();
-        return false;
-    }
-    i2cStop();
-    return true;
-}
-
-static bool runI2cAliveProbe() {
-    digitalWrite(IMU_CS, HIGH);
-    pinMode(IMU_CS, OUTPUT);
-
-    bool found = false;
-    uint8_t foundAddr = ISM330BX_I2C_ADDR_LOW;
-    for (uint8_t pass = 0; pass < 2; pass++) {
-        if (pass == 0) {
-            pinMode(IMU_MISO, INPUT_PULLDOWN); // bias SDO/TA0 low -> address 0x6A
-            dbgLog("[IMU] I2C probe with SDO/TA0 pulldown");
-        } else {
-            pinMode(IMU_MISO, INPUT_PULLUP);   // bias SDO/TA0 high -> address 0x6B
-            dbgLog("[IMU] I2C probe with SDO/TA0 pullup");
-        }
-
-        uint8_t whoLow = 0x00;
-        uint8_t whoHigh = 0x00;
-        const bool ackLow = i2cReadReg(ISM330BX_I2C_ADDR_LOW, reg::WHO_AM_I, whoLow);
-        const bool ackHigh = i2cReadReg(ISM330BX_I2C_ADDR_HIGH, reg::WHO_AM_I, whoHigh);
-        dbgLog("[IMU] I2C addr 0x6A ack=%d WHO=0x%02X | addr 0x6B ack=%d WHO=0x%02X",
-               ackLow, whoLow, ackHigh, whoHigh);
-        if (!found && ackLow && whoLow == WHO_AM_I_EXPECTED) {
-            foundAddr = ISM330BX_I2C_ADDR_LOW;
-            found = true;
-        }
-        if (!found && ackHigh && whoHigh == WHO_AM_I_EXPECTED) {
-            foundAddr = ISM330BX_I2C_ADDR_HIGH;
-            found = true;
-        }
-    }
-
-    i2cAddr = foundAddr;
-    i2cRelease(IMU_MOSI);
-    i2cRelease(IMU_SCK);
-    if (found) {
-        applyI2cAddressBias();
-    } else {
-        pinMode(IMU_MISO, INPUT);
-    }
-    return found;
-}
 
 static uint8_t spiReadWithSettings(uint8_t reg, uint8_t mode, uint32_t hz) {
     digitalWrite(IMU_CS, HIGH);
@@ -379,10 +203,10 @@ static void runHardwareSpiSweep(const char* label) {
 
 static void logSpiDebugHeader() {
     dbgLog("[IMU][SPIDBG] ==================================================");
-    dbgLog("[IMU][SPIDBG] ISM330BX SPI debug sequence");
-    dbgLog("[IMU][SPIDBG] Order: I2C alive -> HW SPI -> bit-bang SPI -> SDO/TA0 strap -> CS gate");
-    dbgLog("[IMU][SPIDBG] If IF_CFG was used earlier, cold power-cycle before trusting I2C tests");
-    dbgLog("[IMU][SPIDBG] Expected SPI WHO: CS low, MOSI=0x8F, 16 clocks, MISO byte2=0x71");
+    dbgLog("[IMU][SPIDBG] %s SPI debug sequence", IMU_MODEL_NAME);
+    dbgLog("[IMU][SPIDBG] Order: HW SPI sweep -> bit-bang SPI sweep -> optional scope loop");
+    dbgLog("[IMU][SPIDBG] Expected SPI WHO: CS low, MOSI=0x8F, 16 clocks, MISO byte2=0x%02X",
+           WHO_AM_I_EXPECTED);
     dbgLog("[IMU][SPIDBG] ==================================================");
 }
 
@@ -402,106 +226,10 @@ static void runBitBangSpiSweep(const char* label) {
     }
 }
 
-static bool readWhoNoAddressBias(uint8_t addr, uint8_t& who) {
-    return i2cReadReg(addr, reg::WHO_AM_I, who, false);
-}
-
-static void runSdoStrapDriveTest() {
-    dbgLog("[IMU][SPIDBG] SDO/TA0 drive test: actively drive IO37 low/high and watch I2C address");
-    dbgLog("[IMU][SPIDBG] expected if IO37 reaches SDO/TA0: LOW -> 0x6A, HIGH -> 0x6B");
-
-    struct PassResult {
-        bool ackLowAddr;
-        bool ackHighAddr;
-        uint8_t whoLowAddr;
-        uint8_t whoHighAddr;
-    };
-
-    auto runPass = [](uint8_t level) {
-        digitalWrite(IMU_CS, HIGH);
-        pinMode(IMU_CS, OUTPUT);
-        digitalWrite(IMU_MISO, level);
-        pinMode(IMU_MISO, OUTPUT);
-        delay(3);
-
-        PassResult result;
-        result.whoLowAddr = 0x00;
-        result.whoHighAddr = 0x00;
-        result.ackLowAddr = readWhoNoAddressBias(ISM330BX_I2C_ADDR_LOW, result.whoLowAddr);
-        result.ackHighAddr = readWhoNoAddressBias(ISM330BX_I2C_ADDR_HIGH, result.whoHighAddr);
-        return result;
-    };
-
-    const PassResult drivenLow = runPass(LOW);
-    const PassResult drivenHigh = runPass(HIGH);
-
-    pinMode(IMU_MISO, INPUT);
-
-    dbgLog("[IMU][SPIDBG] SDO drive LOW:  addr 0x6A ack=%d WHO=0x%02X | addr 0x6B ack=%d WHO=0x%02X",
-           drivenLow.ackLowAddr, drivenLow.whoLowAddr,
-           drivenLow.ackHighAddr, drivenLow.whoHighAddr);
-    dbgLog("[IMU][SPIDBG] SDO drive HIGH: addr 0x6A ack=%d WHO=0x%02X | addr 0x6B ack=%d WHO=0x%02X",
-           drivenHigh.ackLowAddr, drivenHigh.whoLowAddr,
-           drivenHigh.ackHighAddr, drivenHigh.whoHighAddr);
-
-    const bool lowSelects6A = drivenLow.ackLowAddr && drivenLow.whoLowAddr == WHO_AM_I_EXPECTED && !drivenLow.ackHighAddr;
-    const bool highSelects6B = drivenHigh.ackHighAddr && drivenHigh.whoHighAddr == WHO_AM_I_EXPECTED && !drivenHigh.ackLowAddr;
-    const bool anyAck = drivenLow.ackLowAddr || drivenLow.ackHighAddr || drivenHigh.ackLowAddr || drivenHigh.ackHighAddr;
-
-    if (!anyAck) {
-        dbgLog("[IMU][SPIDBG] SDO/TA0 test inconclusive: IMU did not ACK I2C at either address");
-        dbgLog("[IMU][SPIDBG] Cold power-cycle the whole board, then rerun spi-debug without IF_CFG");
-        return;
-    }
-
-    if (lowSelects6A && highSelects6B) {
-        dbgLog("[IMU][SPIDBG] SDO/TA0 follows IO37: MISO net continuity is likely OK");
-    } else {
-        dbgLog("[IMU][SPIDBG] SDO/TA0 does NOT follow IO37: suspect open IO37-SDO trace, bad U2 pin 1 solder, or SDO/TA0 stuck low");
-    }
-}
-
-static void runCsGateTest() {
-    dbgLog("[IMU][SPIDBG] CS gate test: I2C should ACK with CS high and disappear with CS low");
-
-    uint8_t whoHigh = 0x00;
-    uint8_t whoLow = 0x00;
-
-    digitalWrite(IMU_CS, HIGH);
-    pinMode(IMU_CS, OUTPUT);
-    applyI2cAddressBias();
-    delay(3);
-    const bool ackWhenHigh = i2cReadReg(i2cAddr, reg::WHO_AM_I, whoHigh);
-
-    digitalWrite(IMU_CS, LOW);
-    pinMode(IMU_CS, OUTPUT);
-#if IMU_SPI_CS_LOW_HOLD_MS > 0
-    dbgLog("[IMU][SPIDBG] CS LOW HOLD: measure TP_CS1 / IMU CS now for %lu ms",
-           static_cast<unsigned long>(IMU_SPI_CS_LOW_HOLD_MS));
-    delay(IMU_SPI_CS_LOW_HOLD_MS);
-#endif
-    delay(3);
-    const bool ackWhenLow = i2cReadReg(i2cAddr, reg::WHO_AM_I, whoLow);
-
-    digitalWrite(IMU_CS, HIGH);
-    pinMode(IMU_CS, OUTPUT);
-    applyI2cAddressBias();
-
-    dbgLog("[IMU][SPIDBG] CS HIGH: addr 0x%02X ack=%d WHO=0x%02X", i2cAddr, ackWhenHigh, whoHigh);
-    dbgLog("[IMU][SPIDBG] CS LOW:  addr 0x%02X ack=%d WHO=0x%02X", i2cAddr, ackWhenLow, whoLow);
-
-    if (ackWhenHigh && !ackWhenLow) {
-        dbgLog("[IMU][SPIDBG] CS reaches the IMU: low disables I2C as expected");
-    } else if (ackWhenHigh && ackWhenLow) {
-        dbgLog("[IMU][SPIDBG] CS does NOT gate the IMU: suspect IO21-CS open, stuck high, or wrong CS pin");
-    } else {
-        dbgLog("[IMU][SPIDBG] CS test inconclusive: I2C did not ACK with CS high");
-    }
-}
-
 static void runSpiScopeLoop() {
     dbgLog("[IMU][SPIDBG] scope loop: repeating slow bit-banged mode3 WHO reads");
-    dbgLog("[IMU][SPIDBG] scope target: CS low, 16 clocks, MOSI first byte 0x8F, MISO second byte 0x71");
+    dbgLog("[IMU][SPIDBG] scope target: CS low, 16 clocks, MOSI first byte 0x8F, MISO second byte 0x%02X",
+           WHO_AM_I_EXPECTED);
     dbgLog("[IMU][SPIDBG] loop count=%u; set IMU_SPI_SCOPE_LOOP_COUNT=0 for endless UART-only probing",
            static_cast<unsigned>(IMU_SPI_SCOPE_LOOP_COUNT));
 
@@ -520,9 +248,8 @@ static void runSpiScopeLoop() {
 #endif
 
 #if IMU_SPI_DEBUG
-static bool runSpiDebugPass(bool i2cAlive) {
+static void runSpiDebugPass() {
     logSpiDebugHeader();
-    bool i2cUsableForFallback = i2cAlive;
 
     pinMode(IMU_MISO, INPUT);
     digitalWrite(IMU_CS, HIGH);
@@ -532,92 +259,44 @@ static bool runSpiDebugPass(bool i2cAlive) {
 
     runHardwareSpiSweep("initial");
     runBitBangSpiSweep("initial");
-    runSdoStrapDriveTest();
-    runCsGateTest();
-
-#if IMU_SPI_IFCFG_TEST
-    dbgLog("[IMU][SPIDBG] IF_CFG test enabled; I2C may stop responding until reset or power-cycle");
-    if (i2cAlive) {
-        uint8_t ifCfgBefore = 0x00;
-        if (i2cReadReg(i2cAddr, reg::IF_CFG, ifCfgBefore)) {
-            const uint8_t ifCfgAfter = (ifCfgBefore | IF_CFG_I2C_I3C_DISABLE) & ~IF_CFG_SIM_3WIRE;
-            dbgLog("[IMU][SPIDBG] IF_CFG before=0x%02X, writing=0x%02X", ifCfgBefore, ifCfgAfter);
-            if (i2cWriteReg(i2cAddr, reg::IF_CFG, ifCfgAfter)) {
-                i2cUsableForFallback = false;
-                delay(5);
-                runHardwareSpiSweep("after I2C/I3C disable");
-                runBitBangSpiSweep("after I2C/I3C disable");
-                dbgLog("[IMU][SPIDBG] I2C fallback disabled for this boot; power-cycle to restore it");
-            } else {
-                dbgLog("[IMU][SPIDBG] IF_CFG write failed");
-            }
-        } else {
-            dbgLog("[IMU][SPIDBG] IF_CFG read failed; skipping interface-disable test");
-        }
-    } else {
-        dbgLog("[IMU][SPIDBG] I2C was not alive; skipping interface-disable test");
-    }
-#endif
 
 #if IMU_SPI_SCOPE_LOOP
     runSpiScopeLoop();
 #endif
 
     logSpiDebugPowerCyclePrompt();
+
+    // SPIClass::begin() is a no-op while its bus is already active. The
+    // bit-bang tests changed the GPIO routing after the first begin(), so the
+    // peripheral must be ended and started again to reattach SCK/MISO/MOSI.
+    imuSpi.end();
     imuSpi.begin(IMU_SCK, IMU_MISO, IMU_MOSI, -1);
+    digitalWrite(IMU_CS, HIGH);
+    pinMode(IMU_CS, OUTPUT);
     delay(2);
     logSpiGpioState("after debug restore");
-    return i2cUsableForFallback;
 }
 #endif
 
 static uint8_t regRead(uint8_t reg) {
-    if (!useI2c) return spiRead(reg);
-
-    uint8_t value = 0x00;
-    if (!i2cReadReg(i2cAddr, reg, value)) {
-        dbgLog("[IMU] I2C read failed: reg 0x%02X", reg);
-    }
-    return value;
+    return spiRead(reg);
 }
 
 static void regWrite(uint8_t reg, uint8_t val) {
-    if (!useI2c) {
-        spiWrite(reg, val);
-        return;
-    }
-    if (!i2cWriteReg(i2cAddr, reg, val)) {
-        dbgLog("[IMU] I2C write failed: reg 0x%02X", reg);
-    }
+    spiWrite(reg, val);
 }
 
 static void regBurst(uint8_t reg, uint8_t* buf, uint8_t len) {
-    if (!useI2c) {
-        spiBurst(reg, buf, len);
-        return;
-    }
-    if (!i2cReadBurst(i2cAddr, reg, buf, len)) {
-        dbgLog("[IMU] I2C burst read failed: reg 0x%02X len %u", reg, len);
-        for (uint8_t i = 0; i < len; i++) buf[i] = 0;
-    }
+    spiBurst(reg, buf, len);
 }
 
 bool imuInit() {
+    dbgLog("[IMU] Build target: %s (WHO_AM_I 0x%02X)", IMU_MODEL_NAME, WHO_AM_I_EXPECTED);
+
     pinMode(IMU_CS, OUTPUT);
     digitalWrite(IMU_CS, HIGH);
     pinMode(IMU_INT1, INPUT);
     pinMode(IMU_INT2, INPUT);
-
-    pinMode(IMU_MISO, INPUT_PULLUP);
-    delay(2);
-    const int misoWithPullup = digitalRead(IMU_MISO);
-    pinMode(IMU_MISO, INPUT_PULLDOWN);
-    delay(2);
-    const int misoWithPulldown = digitalRead(IMU_MISO);
-    pinMode(IMU_MISO, INPUT);
-    dbgLog("[IMU] MISO idle test: pullup=%d pulldown=%d", misoWithPullup, misoWithPulldown);
-
-    const bool i2cAlive = runI2cAliveProbe();
 
     // Pass -1 for ss so the SPI driver never attaches IMU_CS to the hardware
     // peripheral's own CS line — CS is managed manually below via digitalWrite
@@ -625,34 +304,22 @@ bool imuInit() {
     imuSpi.begin(IMU_SCK, IMU_MISO, IMU_MOSI, -1);
     delay(10);
 
-    bool i2cUsableForFallback = i2cAlive;
 #if IMU_SPI_DEBUG
-    i2cUsableForFallback = runSpiDebugPass(i2cAlive);
+    runSpiDebugPass();
 #endif
 
     const uint8_t whoMode3 = spiReadWithMode(reg::WHO_AM_I, SPI_MODE3);
     const uint8_t whoMode0 = spiReadWithMode(reg::WHO_AM_I, SPI_MODE0);
     dbgLog("[IMU] WHO probe: mode3=0x%02X mode0=0x%02X", whoMode3, whoMode0);
     if (whoMode3 == WHO_AM_I_EXPECTED) {
-        useI2c = false;
         spiMode = SPI_MODE3;
         dbgLog("[IMU] Using SPI mode 3");
     } else if (whoMode0 == WHO_AM_I_EXPECTED) {
-        useI2c = false;
         spiMode = SPI_MODE0;
         dbgLog("[IMU] Using SPI mode 0");
-    } else if (i2cUsableForFallback) {
-        useI2c = true;
-        digitalWrite(IMU_CS, HIGH);
-        pinMode(IMU_CS, OUTPUT);
-        applyI2cAddressBias();
-        dbgLog("[IMU] SPI did not answer; using I2C fallback at address 0x%02X", i2cAddr);
     } else {
-        useI2c = false;
         spiMode = SPI_MODE3;
-        if (i2cAlive) {
-            dbgLog("[IMU] SPI did not answer and I2C fallback is disabled for this debug boot");
-        }
+        dbgLog("[IMU] SPI did not answer with the expected WHO_AM_I in mode 3 or mode 0");
     }
 
     // Software reset
@@ -663,11 +330,11 @@ bool imuInit() {
     dbgLog("[IMU] WHO_AM_I = 0x%02X (expected 0x%02X)", whoAmIByte, WHO_AM_I_EXPECTED);
 
     if (whoAmIByte != WHO_AM_I_EXPECTED) {
-        dbgLog("[IMU] WARNING: WHO_AM_I mismatch — check datasheet. Proceeding anyway.");
-    }
-
-    if (whoAmIByte == 0x00 || whoAmIByte == 0xFF) {
-        dbgLog("[IMU] ERROR: SPI bus fault (0x00 or 0xFF). Check wiring.");
+        if (whoAmIByte == 0x00 || whoAmIByte == 0xFF) {
+            dbgLog("[IMU] ERROR: bus fault (0x00 or 0xFF). Check wiring.");
+        } else {
+            dbgLog("[IMU] ERROR: wrong IMU model or unexpected WHO_AM_I.");
+        }
         initOk = false;
         return false;
     }
@@ -675,21 +342,63 @@ bool imuInit() {
     // CTRL3: BDU=1 (block data update), IF_INC=1 (auto-increment for burst reads)
     regWrite(reg::CTRL3, 0x44);
 
-    // CTRL1: accel @ 120 Hz, high-performance mode
-    // bits[6:4] = 000 (high perf), bits[3:0] = 0110 (120 Hz)
-    regWrite(reg::CTRL1, 0x06);
+    // CTRL1: accel @ 1.92 kHz, high-performance mode
+    // bits[6:4] = 000 (high perf), bits[3:0] = 1010 (1.92 kHz)
+    regWrite(reg::CTRL1, 0x0A);
 
-    // CTRL2: gyro @ 120 Hz, high-performance mode
-    // bits[7,5:4] = 000 (high perf), bits[3:0] = 0110 (120 Hz)
-    regWrite(reg::CTRL2, 0x06);
+    // CTRL2: gyro @ 1.92 kHz, high-performance mode
+    // bits[7,5:4] = 000 (high perf), bits[3:0] = 1010 (1.92 kHz)
+    regWrite(reg::CTRL2, 0x0A);
 
-    // CTRL6: gyro full scale ±2000 dps
-    // bits[3:0] = 0100
-    regWrite(reg::CTRL6, 0x04);
+    // CTRL6: gyro full scale +/-2000 dps. Encoding differs between models.
+    // (LPF1_G_BW_[2:0] occupies the same byte's bits[3:1] but is moot while
+    // LPF1_G_EN=0 in CTRL7 below.)
+    regWrite(reg::CTRL6, GYRO_CTRL6_VALUE);
 
-    // CTRL8: accel full scale ±8g
-    // bits[1:0] = 10
+    // CTRL7: gyro LPF1 filter enable (bit0) + high-g accel DRDY routing (bit6).
+    //   LPF1_G_EN=0: gyro digital low-pass filter stage left OFF. Left off
+    //     deliberately so the raw noise floor is captured for Allan-deviation /
+    //     noise-density characterization — enabling it would smooth the gyro
+    //     output (bandwidth chosen via CTRL6.LPF1_G_BW_[2:0], see datasheet
+    //     Table 66) at the cost of added phase lag; fine for production use
+    //     later, not for characterizing the sensor itself.
+    //   INT2_DRDY_XL_HG=1: routes the high-g accelerometer's data-ready signal
+    //     to the INT2 pin. It needs its own interrupt because the high-g ADC
+    //     chain runs on an independent, unsynchronized clock from the
+    //     low-g-accel/gyro DRDY already routed to INT1 below.
+    regWrite(reg::CTRL7, 0x40);
+
+    // CTRL8: accel full scale ±8g (bits[1:0] = 10). bits[7:5] (HP_LPF2_XL_BW)
+    // select the optional second-stage filter's cutoff but are moot while
+    // CTRL9.LPF2_XL_EN=0 below.
     regWrite(reg::CTRL8, 0x02);
+
+    // CTRL9: accel second-stage filter selection — all left OFF, deliberately,
+    // for the same raw-characterization reason as CTRL7.LPF1_G_EN above.
+    //   LPF2_XL_EN (bit3)=0: don't route through the optional second low-pass
+    //     stage. (The always-on *first* stage, fixed at ODR/2 cutoff in
+    //     high-performance mode, has no enable bit and can't be disabled —
+    //     this bit only controls the optional extra stage.) Bandwidth would be
+    //     CTRL8.HP_LPF2_XL_BW_[2:0] (datasheet Table 71, ODR/4..ODR/800) if
+    //     this were enabled.
+    //   HP_SLOPE_XL_EN (bit4)=0: when the second stage *is* active, this picks
+    //     which filter it is — 0 = low-pass (keeps the gravity/DC component,
+    //     needed for tilt/orientation), 1 = high-pass/slope (removes DC/
+    //     gravity, isolating dynamic motion/vibration but losing orientation
+    //     info). Moot here since LPF2_XL_EN=0 means neither path is engaged.
+    //   HP_REF_MODE_XL (bit6)=0: high-pass "reference mode" variant, only
+    //     meaningful when HP_SLOPE_XL_EN=1.
+    regWrite(reg::CTRL9, 0x00);
+
+#if IMU_TARGET_ISM6HG256X
+    // CTRL1_XL_HG: enable the high-g accelerometer channel's output registers
+    // (XL_HG_REGOUT_EN), 1.92 kHz ODR (matches low-g accel/gyro so all three
+    // channels share a timebase, even though the ADC chains aren't phase-
+    // locked), ±256g full scale (avoids clipping on real shock events).
+    regWrite(reg::CTRL1_XL_HG, 0xAC);
+    // CTRL2_XL_HG: self-test bits only — leave off.
+    regWrite(reg::CTRL2_XL_HG, 0x00);
+#endif
 
     // INT1_CTRL: route DRDY_XL (bit0) and DRDY_G (bit1) to INT1 pin
     regWrite(reg::INT1_CTRL, 0x03);
@@ -702,12 +411,32 @@ bool imuInit() {
     const uint8_t ctrl1Check = regRead(reg::CTRL1);
     const uint8_t ctrl2Check = regRead(reg::CTRL2);
     const uint8_t ctrl6Check = regRead(reg::CTRL6);
+    const uint8_t ctrl7Check = regRead(reg::CTRL7);
     const uint8_t ctrl8Check = regRead(reg::CTRL8);
+    const uint8_t ctrl9Check = regRead(reg::CTRL9);
     dbgLog("[IMU] CTRL3 readback = 0x%02X (expected 0x44)", ctrl3Check);
-    dbgLog("[IMU] CTRL1 readback = 0x%02X (expected 0x06)", ctrl1Check);
-    dbgLog("[IMU] CTRL2 readback = 0x%02X (expected 0x06)", ctrl2Check);
-    dbgLog("[IMU] CTRL6 readback = 0x%02X (expected 0x04)", ctrl6Check);
+    dbgLog("[IMU] CTRL1 readback = 0x%02X (expected 0x0A)", ctrl1Check);
+    dbgLog("[IMU] CTRL2 readback = 0x%02X (expected 0x0A)", ctrl2Check);
+    dbgLog("[IMU] CTRL6 readback = 0x%02X (expected 0x%02X)", ctrl6Check, GYRO_CTRL6_VALUE);
+    dbgLog("[IMU] CTRL7 readback = 0x%02X (expected 0x40)", ctrl7Check);
     dbgLog("[IMU] CTRL8 readback = 0x%02X (expected 0x02)", ctrl8Check);
+    dbgLog("[IMU] CTRL9 readback = 0x%02X (expected 0x00)", ctrl9Check);
+
+    bool configOk = ctrl3Check == 0x44 && ctrl1Check == 0x0A && ctrl2Check == 0x0A &&
+                     ctrl6Check == GYRO_CTRL6_VALUE && ctrl7Check == 0x40 &&
+                     ctrl8Check == 0x02 && ctrl9Check == 0x00;
+
+#if IMU_TARGET_ISM6HG256X
+    const uint8_t ctrl1HgCheck = regRead(reg::CTRL1_XL_HG);
+    dbgLog("[IMU] CTRL1_XL_HG readback = 0x%02X (expected 0xAC)", ctrl1HgCheck);
+    configOk = configOk && (ctrl1HgCheck == 0xAC);
+#endif
+
+    if (!configOk) {
+        dbgLog("[IMU] ERROR: configuration readback failed");
+        initOk = false;
+        return false;
+    }
 
     initOk = true;
     dbgLog("[IMU] Init OK");
@@ -715,32 +444,85 @@ bool imuInit() {
 }
 
 bool imuAvailable() {
-    if (useI2c) {
-        const uint8_t status = regRead(reg::STATUS_REG);
-        return (status & 0x03) != 0;  // bit0=XLDA, bit1=GDA
-    }
+    if (!initOk) return false;
     return digitalRead(IMU_INT1) == HIGH;
+}
+
+bool imuAvailableHg() {
+#if IMU_TARGET_ISM6HG256X
+    if (!initOk) return false;
+    return digitalRead(IMU_INT2) == HIGH;
+#else
+    return false;  // ISM330BX has no high-g accelerometer channel.
+#endif
 }
 
 bool imuRead(ImuData& out) {
     if (!initOk) return false;
 
-    uint8_t buf[6];
+    // 0x22-0x2D is one contiguous block: gyro XYZ (0x22-0x27) then accel XYZ
+    // (0x28-0x2D). IF_INC is set (CTRL3), so a single 12-byte burst replaces
+    // what used to be two separate 6-byte bursts — halves the CS-toggle/SPI
+    // transaction overhead per sample, which matters at 1.92kHz.
+    uint8_t buf[12];
+    regBurst(reg::OUTX_L_G, buf, 12);
 
-    // Gyro XYZ
-    regBurst(reg::OUTX_L_G, buf, 6);
-    out.gx = (int16_t)(buf[1] << 8 | buf[0]) * GYRO_SCALE;
-    out.gy = (int16_t)(buf[3] << 8 | buf[2]) * GYRO_SCALE;
-    out.gz = (int16_t)(buf[5] << 8 | buf[4]) * GYRO_SCALE;
+    const int16_t rawGx = (int16_t)(buf[1] << 8 | buf[0]);
+    const int16_t rawGy = (int16_t)(buf[3] << 8 | buf[2]);
+    const int16_t rawGz = (int16_t)(buf[5] << 8 | buf[4]);
+    out.gx = rawGx * GYRO_SCALE;
+    out.gy = rawGy * GYRO_SCALE;
+    out.gz = rawGz * GYRO_SCALE;
+    out.rawGx = rawGx;
+    out.rawGy = rawGy;
+    out.rawGz = rawGz;
 
-    // Accel registers are ordered Z, Y, X starting at 0x28.
-    regBurst(reg::OUTZ_L_A, buf, 6);
-    out.az = (int16_t)(buf[1] << 8 | buf[0]) * ACCEL_SCALE;
-    out.ay = (int16_t)(buf[3] << 8 | buf[2]) * ACCEL_SCALE;
-    out.ax = (int16_t)(buf[5] << 8 | buf[4]) * ACCEL_SCALE;
+    int16_t rawAx, rawAy, rawAz;
+#if IMU_TARGET_ISM6HG256X
+    // ISM6HG256X registers 0x28..0x2D (buf[6..11]) are ordered X, Y, Z.
+    rawAx = (int16_t)(buf[7] << 8 | buf[6]);
+    rawAy = (int16_t)(buf[9] << 8 | buf[8]);
+    rawAz = (int16_t)(buf[11] << 8 | buf[10]);
+#else
+    // ISM330BX registers 0x28..0x2D (buf[6..11]) are ordered Z, Y, X.
+    rawAz = (int16_t)(buf[7] << 8 | buf[6]);
+    rawAy = (int16_t)(buf[9] << 8 | buf[8]);
+    rawAx = (int16_t)(buf[11] << 8 | buf[10]);
+#endif
+    out.ax = rawAx * ACCEL_SCALE;
+    out.ay = rawAy * ACCEL_SCALE;
+    out.az = rawAz * ACCEL_SCALE;
+    out.rawAx = rawAx;
+    out.rawAy = rawAy;
+    out.rawAz = rawAz;
 
     out.ts = millis();
+    out.tsUs = micros();
     return true;
+}
+
+bool imuReadHg(ImuData& out) {
+#if IMU_TARGET_ISM6HG256X
+    if (!initOk) return false;
+
+    uint8_t buf[6];
+    regBurst(reg::OUTHG_FIRST, buf, 6);
+
+    const int16_t rawHgx = (int16_t)(buf[1] << 8 | buf[0]);
+    const int16_t rawHgy = (int16_t)(buf[3] << 8 | buf[2]);
+    const int16_t rawHgz = (int16_t)(buf[5] << 8 | buf[4]);
+    out.hgx = rawHgx * HG_ACCEL_SCALE;
+    out.hgy = rawHgy * HG_ACCEL_SCALE;
+    out.hgz = rawHgz * HG_ACCEL_SCALE;
+    out.rawHgx = rawHgx;
+    out.rawHgy = rawHgy;
+    out.rawHgz = rawHgz;
+    out.tsHgUs = micros();
+    return true;
+#else
+    (void)out;
+    return false;  // ISM330BX has no high-g accelerometer channel.
+#endif
 }
 
 const char* imuStatus() {
@@ -751,4 +533,8 @@ const char* imuStatus() {
 
 uint8_t imuWhoAmI() {
     return whoAmIByte;
+}
+
+const char* imuModelName() {
+    return IMU_MODEL_NAME;
 }

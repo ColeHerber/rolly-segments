@@ -82,7 +82,7 @@ input[type=text]{background:#0d0d0d;border:1px solid #333;color:#ddd;padding:3px
 </div>
 
 <div class="card wide">
-<h2>&#128200; IMU - ISM330BX (SPI2)</h2>
+<h2>&#128200; IMU - <span id="imodel">—</span> (SPI2)</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div>
 <div class="row"><span class="lbl">Accel X</span><span class="val" id="iax">—</span></div>
@@ -206,6 +206,7 @@ es.onmessage=ev=>{
   document.getElementById('idot').className='dot '+(ok?'gr':'re');
   document.getElementById('itxt').textContent=ok?'OK':'ERROR';
   document.getElementById('iwho').textContent='0x'+sy.imu_who.toString(16).toUpperCase().padStart(2,'0');
+  document.getElementById('imodel').textContent=sy.imu_model;
   document.getElementById('srssi').textContent=sy.rssi+' dBm';
   document.getElementById('sheap').textContent=(sy.heap/1024).toFixed(0)+' kB';
   const u=sy.uptime;
@@ -307,6 +308,7 @@ void webUiInit() {
         auto sys = doc["sys"].to<JsonObject>();
         sys["imu_ok"]    = lastState.imuOk;
         sys["imu_who"]   = imuWho;
+        sys["imu_model"] = imuModelName();
         sys["rssi"]      = lastState.rssi;
         sys["heap"]      = lastState.freeHeap;
         sys["uptime"]    = millis() / 1000;
@@ -410,6 +412,7 @@ void webUiPushSse(const WebUiState& state, const CanFrame* frames, uint8_t frame
     auto sys = doc["sys"].to<JsonObject>();
     sys["imu_ok"]    = state.imuOk;
     sys["imu_who"]   = imuWho;
+    sys["imu_model"] = imuModelName();
     sys["rssi"]      = state.rssi;
     sys["heap"]      = state.freeHeap;
     sys["uptime"]    = millis() / 1000;

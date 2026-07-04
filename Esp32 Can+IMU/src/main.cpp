@@ -9,6 +9,7 @@
 #include "pwm_out.h"
 #include "analog_in.h"
 #include "web_ui.h"
+#include "mqtt_logger.h"
 
 // ---------------------------------------------------------------------------
 // Config
@@ -74,7 +75,8 @@ static void beginWifi() {
     WiFi.setHostname(OTA_HOSTNAME);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
     lastWifiMs = millis();
-    dbgLog("[WiFi] Connecting to %s ...", WIFI_SSID);
+    // Do not emit credentials or network identifiers into serial/web logs.
+    dbgLog("[WiFi] Connecting with configured credentials...");
 }
 
 static void beginOta() {
@@ -149,6 +151,9 @@ void setup() {
     // WiFi
     beginWifi();
 
+    // MQTT raw IMU logger (no-ops if MQTT_BROKER_HOST is unconfigured)
+    mqttLoggerInit();
+
     // Web server (starts even without WiFi — browser can't reach it yet)
     webUiInit();
 
@@ -175,10 +180,21 @@ void loop() {
     }
     updateLed();
 
-    // Read IMU when data-ready (INT1 high) or poll every loop
-    if (imuAvailable()) {
+    // Read low-g accel + gyro when data-ready (INT1 high)
+    if (imuOk && imuAvailable()) {
         imuRead(imuData);
+        mqttLoggerPushLowG(imuData);
     }
+
+    // Read high-g accel when data-ready (INT2 high) — independent ODR/timing
+    // from the low-g+gyro path above, so it's checked separately.
+    if (imuOk && imuAvailableHg()) {
+        imuReadHg(imuData);
+        mqttLoggerPushHighG(imuData);
+    }
+
+    // Service the MQTT connection / drain buffered samples — non-blocking.
+    mqttLoggerService();
 
     // Drain incoming CAN frames into pending buffer
     CanFrame f;
