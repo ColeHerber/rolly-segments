@@ -12,11 +12,13 @@ namespace reg {
     constexpr uint8_t WHO_AM_I      = 0x0F;
     constexpr uint8_t CTRL1         = 0x10;  // accel ODR / op-mode
     constexpr uint8_t CTRL2        = 0x11;  // gyro ODR / full-scale
-    constexpr uint8_t CTRL3         = 0x12;  // BDU, IF_INC, SW_RESET
+    constexpr uint8_t CTRL3         = 0x12;  // BOOT (bit7), BDU, IF_INC, SW_RESET
+    constexpr uint8_t CTRL4         = 0x13;  // DRDY_MASK (bit3): mask DRDY until filters settle
     constexpr uint8_t CTRL6         = 0x15;  // gyro full-scale + LPF1 bandwidth select
     constexpr uint8_t CTRL7         = 0x16;  // gyro LPF1 enable + high-g DRDY routing
     constexpr uint8_t CTRL8         = 0x17;  // accel full-scale + LPF2/HPF bandwidth select
     constexpr uint8_t CTRL9         = 0x18;  // accel LPF2/HPF enable + path select
+    constexpr uint8_t STATUS_REG    = 0x1E;  // data-ready flags
     constexpr uint8_t OUTX_L_G      = 0x22;  // gyro XYZ (6 bytes)
     constexpr uint8_t OUTA_FIRST    = 0x28;  // six accel bytes; order is model-specific
     constexpr uint8_t OUTHG_FIRST   = 0x34;  // six high-g accel bytes, X,Y,Z order (ISM6HG256X only)
@@ -24,21 +26,11 @@ namespace reg {
     constexpr uint8_t CTRL1_XL_HG   = 0x4E;  // high-g accel enable/ODR/full-scale (ISM6HG256X only)
 }
 
-#ifndef IMU_TARGET_ISM6HG256X
-#define IMU_TARGET_ISM6HG256X 0
-#endif
-
-#if IMU_TARGET_ISM6HG256X
+// ISM6HG256X: WHO_AM_I = 0x73
+// Requires CTRL6 bit 3 set; FS_G[2:0]=100 selects +/-2000 dps
 constexpr uint8_t WHO_AM_I_EXPECTED = 0x73;
-// ISM6HG256X requires CTRL6 bit 3 set; FS_G[2:0]=100 selects +/-2000 dps.
 constexpr uint8_t GYRO_CTRL6_VALUE = 0x0C;
 constexpr char IMU_MODEL_NAME[] = "ISM6HG256X";
-#else
-constexpr uint8_t WHO_AM_I_EXPECTED = 0x71;
-// ISM330BX FS_G[3:0]=0100 selects +/-2000 dps.
-constexpr uint8_t GYRO_CTRL6_VALUE = 0x04;
-constexpr char IMU_MODEL_NAME[] = "ISM330BX";
-#endif
 
 #ifndef IMU_SPI_DEBUG
 #define IMU_SPI_DEBUG 0
@@ -52,12 +44,35 @@ constexpr char IMU_MODEL_NAME[] = "ISM330BX";
 #define IMU_SPI_SCOPE_LOOP_COUNT 300
 #endif
 
-// Accel sensitivity for ±8g: 0.244 mg/LSB
-constexpr float ACCEL_SCALE = 0.000244f;
+// ===========================================================================
+// BRING-UP PATCH NOTE - ISM6HG256XTR LOW-G ACCEL SCALE
+// ===========================================================================
+// Board under test: ISM6HG256XTR, WHO_AM_I = 0x73.
+//
+// IMPORTANT: keep this conversion datasheet-matched. A temporary experiment
+// used 1/32768 g/count because the raw vector magnitude was ~31300 counts at
+// rest, but that only forced |a| near 1g while hiding the real problem: when the
+// PCB was flat on a countertop, raw X and raw Y were still both large positive
+// values. That is not a scalar sensitivity error; it means the register data,
+// axis mapping, or sensor/output-chain setup still needs investigation.
+//
+// Current diagnostic state:
+//   CTRL8=0x03 -> low-g accel full scale ±16g
+//   ACCEL_SCALE=0.000488 g/LSB per ISM6HG256X datasheet
+//
+// This wider range is temporary bring-up instrumentation: if the raw low-g
+// accel registers still rail near +/-32767 at rest, the problem is not a
+// legitimate +/-4g clipping event.
+//
+// Raw register counts are preserved untouched in ImuData::rawAx/rawAy/rawAz,
+// UART JSON, and the MQTT raw stream so the axis bug can be debugged directly.
+// ===========================================================================
+constexpr uint8_t LOW_G_ACCEL_CTRL8_VALUE = 0x03;
+constexpr float ACCEL_SCALE = 0.000488f;
 // Gyro sensitivity for ±2000 dps: 70 mdps/LSB
 constexpr float GYRO_SCALE = 0.070f;
-// High-g accel sensitivity for ±256g: 10.417 mg/LSB (ISM6HG256X only)
-constexpr float HG_ACCEL_SCALE = 0.010417f;
+// High-g accel sensitivity for ±256g: 10.4 mg/LSB (ISM6HG256X DS15034 Rev 2)
+constexpr float HG_ACCEL_SCALE = 0.0104f;
 constexpr uint32_t IMU_SPI_HZ = 1000000;
 constexpr uint16_t BITBANG_SPI_EDGE_DELAY_US = 25;
 
@@ -65,6 +80,11 @@ static SPIClass imuSpi(FSPI);
 static uint8_t  whoAmIByte = 0x00;
 static bool     initOk = false;
 static uint8_t  spiMode = SPI_MODE3;
+static uint32_t lastAccelSatLogMs = 0;
+
+static bool nearInt16Rail(int16_t value) {
+    return value >= 32000 || value <= -32000;
+}
 
 static uint8_t spiReadWithSettings(uint8_t reg, uint8_t mode, uint32_t hz) {
     digitalWrite(IMU_CS, HIGH);
@@ -322,6 +342,25 @@ bool imuInit() {
         dbgLog("[IMU] SPI did not answer with the expected WHO_AM_I in mode 3 or mode 0");
     }
 
+    // BOOT (CTRL3 bit7): reboot memory content to reload the factory calibration
+    // trim. This is distinct from SW_RESET below — SW_RESET only returns the
+    // control registers to their defaults and does NOT reload the trim. The
+    // datasheet (DS15034 Rev 2, p.57) notes the boot-loaded registers "contain
+    // the factory calibration values." Those load automatically at power-up, but
+    // a marginal power ramp (hand-reworked / pogo-pin-powered board) can leave
+    // that load incomplete — which shows up as a large accel DC offset on every
+    // axis while WHO_AM_I (a ROM constant) still reads correctly. Forcing BOOT
+    // makes the trim reload deterministic.
+    regWrite(reg::CTRL3, 0x80);
+    // BOOT self-clears when the reload finishes. Poll bit7 with a generous
+    // timeout (gyro turn-on time is 40 ms per datasheet) rather than guessing a
+    // fixed delay.
+    for (uint8_t i = 0; i < 50; i++) {
+        delay(1);
+        if ((regRead(reg::CTRL3) & 0x80) == 0) break;
+    }
+    delay(1);
+
     // Software reset
     regWrite(reg::CTRL3, 0x01);
     delay(10);
@@ -341,6 +380,12 @@ bool imuInit() {
 
     // CTRL3: BDU=1 (block data update), IF_INC=1 (auto-increment for burst reads)
     regWrite(reg::CTRL3, 0x44);
+
+    // CTRL4: DRDY_MASK=1 (bit3). Masks the accel/gyro data-ready signal until the
+    // digital filters have settled after this configuration, so the first samples
+    // read out aren't a startup transient. Defense-in-depth; independent of the
+    // BOOT trim reload above.
+    regWrite(reg::CTRL4, 0x08);
 
     // CTRL1: accel @ 1.92 kHz, high-performance mode
     // bits[6:4] = 000 (high perf), bits[3:0] = 1010 (1.92 kHz)
@@ -368,10 +413,10 @@ bool imuInit() {
     //     low-g-accel/gyro DRDY already routed to INT1 below.
     regWrite(reg::CTRL7, 0x40);
 
-    // CTRL8: accel full scale ±8g (bits[1:0] = 10). bits[7:5] (HP_LPF2_XL_BW)
+    // CTRL8: accel full scale ±16g (bits[1:0] = 11). bits[7:5] (HP_LPF2_XL_BW)
     // select the optional second-stage filter's cutoff but are moot while
     // CTRL9.LPF2_XL_EN=0 below.
-    regWrite(reg::CTRL8, 0x02);
+    regWrite(reg::CTRL8, LOW_G_ACCEL_CTRL8_VALUE);
 
     // CTRL9: accel second-stage filter selection — all left OFF, deliberately,
     // for the same raw-characterization reason as CTRL7.LPF1_G_EN above.
@@ -390,7 +435,6 @@ bool imuInit() {
     //     meaningful when HP_SLOPE_XL_EN=1.
     regWrite(reg::CTRL9, 0x00);
 
-#if IMU_TARGET_ISM6HG256X
     // CTRL1_XL_HG: enable the high-g accelerometer channel's output registers
     // (XL_HG_REGOUT_EN), 1.92 kHz ODR (matches low-g accel/gyro so all three
     // channels share a timebase, even though the ADC chains aren't phase-
@@ -398,7 +442,6 @@ bool imuInit() {
     regWrite(reg::CTRL1_XL_HG, 0xAC);
     // CTRL2_XL_HG: self-test bits only — leave off.
     regWrite(reg::CTRL2_XL_HG, 0x00);
-#endif
 
     // INT1_CTRL: route DRDY_XL (bit0) and DRDY_G (bit1) to INT1 pin
     regWrite(reg::INT1_CTRL, 0x03);
@@ -408,6 +451,7 @@ bool imuInit() {
     // Verify register readbacks. If WHO_AM_I is good but these do not match,
     // the bus is writing poorly or the transaction format is wrong.
     const uint8_t ctrl3Check = regRead(reg::CTRL3);
+    const uint8_t ctrl4Check = regRead(reg::CTRL4);
     const uint8_t ctrl1Check = regRead(reg::CTRL1);
     const uint8_t ctrl2Check = regRead(reg::CTRL2);
     const uint8_t ctrl6Check = regRead(reg::CTRL6);
@@ -415,22 +459,23 @@ bool imuInit() {
     const uint8_t ctrl8Check = regRead(reg::CTRL8);
     const uint8_t ctrl9Check = regRead(reg::CTRL9);
     dbgLog("[IMU] CTRL3 readback = 0x%02X (expected 0x44)", ctrl3Check);
+    dbgLog("[IMU] CTRL4 readback = 0x%02X (expected 0x08)", ctrl4Check);
     dbgLog("[IMU] CTRL1 readback = 0x%02X (expected 0x0A)", ctrl1Check);
     dbgLog("[IMU] CTRL2 readback = 0x%02X (expected 0x0A)", ctrl2Check);
     dbgLog("[IMU] CTRL6 readback = 0x%02X (expected 0x%02X)", ctrl6Check, GYRO_CTRL6_VALUE);
     dbgLog("[IMU] CTRL7 readback = 0x%02X (expected 0x40)", ctrl7Check);
-    dbgLog("[IMU] CTRL8 readback = 0x%02X (expected 0x02)", ctrl8Check);
+    dbgLog("[IMU] CTRL8 readback = 0x%02X (expected 0x%02X)",
+           ctrl8Check, LOW_G_ACCEL_CTRL8_VALUE);
     dbgLog("[IMU] CTRL9 readback = 0x%02X (expected 0x00)", ctrl9Check);
 
-    bool configOk = ctrl3Check == 0x44 && ctrl1Check == 0x0A && ctrl2Check == 0x0A &&
+    bool configOk = ctrl3Check == 0x44 && ctrl4Check == 0x08 &&
+                     ctrl1Check == 0x0A && ctrl2Check == 0x0A &&
                      ctrl6Check == GYRO_CTRL6_VALUE && ctrl7Check == 0x40 &&
-                     ctrl8Check == 0x02 && ctrl9Check == 0x00;
+                     ctrl8Check == LOW_G_ACCEL_CTRL8_VALUE && ctrl9Check == 0x00;
 
-#if IMU_TARGET_ISM6HG256X
     const uint8_t ctrl1HgCheck = regRead(reg::CTRL1_XL_HG);
     dbgLog("[IMU] CTRL1_XL_HG readback = 0x%02X (expected 0xAC)", ctrl1HgCheck);
     configOk = configOk && (ctrl1HgCheck == 0xAC);
-#endif
 
     if (!configOk) {
         dbgLog("[IMU] ERROR: configuration readback failed");
@@ -449,12 +494,8 @@ bool imuAvailable() {
 }
 
 bool imuAvailableHg() {
-#if IMU_TARGET_ISM6HG256X
     if (!initOk) return false;
     return digitalRead(IMU_INT2) == HIGH;
-#else
-    return false;  // ISM330BX has no high-g accelerometer channel.
-#endif
 }
 
 bool imuRead(ImuData& out) {
@@ -478,17 +519,10 @@ bool imuRead(ImuData& out) {
     out.rawGz = rawGz;
 
     int16_t rawAx, rawAy, rawAz;
-#if IMU_TARGET_ISM6HG256X
     // ISM6HG256X registers 0x28..0x2D (buf[6..11]) are ordered X, Y, Z.
     rawAx = (int16_t)(buf[7] << 8 | buf[6]);
     rawAy = (int16_t)(buf[9] << 8 | buf[8]);
     rawAz = (int16_t)(buf[11] << 8 | buf[10]);
-#else
-    // ISM330BX registers 0x28..0x2D (buf[6..11]) are ordered Z, Y, X.
-    rawAz = (int16_t)(buf[7] << 8 | buf[6]);
-    rawAy = (int16_t)(buf[9] << 8 | buf[8]);
-    rawAx = (int16_t)(buf[11] << 8 | buf[10]);
-#endif
     out.ax = rawAx * ACCEL_SCALE;
     out.ay = rawAy * ACCEL_SCALE;
     out.az = rawAz * ACCEL_SCALE;
@@ -496,13 +530,25 @@ bool imuRead(ImuData& out) {
     out.rawAy = rawAy;
     out.rawAz = rawAz;
 
+    const uint32_t now = millis();
+    if ((nearInt16Rail(rawAx) || nearInt16Rail(rawAy) || nearInt16Rail(rawAz)) &&
+        now - lastAccelSatLogMs >= 1000) {
+        lastAccelSatLogMs = now;
+        const uint8_t status = regRead(reg::STATUS_REG);
+        dbgLog("[IMU] ACCEL SAT status=0x%02X rawA=(%d,%d,%d) rawG=(%d,%d,%d) "
+               "a_bytes=%02X %02X %02X %02X %02X %02X",
+               status,
+               rawAx, rawAy, rawAz,
+               rawGx, rawGy, rawGz,
+               buf[6], buf[7], buf[8], buf[9], buf[10], buf[11]);
+    }
+
     out.ts = millis();
     out.tsUs = micros();
     return true;
 }
 
 bool imuReadHg(ImuData& out) {
-#if IMU_TARGET_ISM6HG256X
     if (!initOk) return false;
 
     uint8_t buf[6];
@@ -519,10 +565,6 @@ bool imuReadHg(ImuData& out) {
     out.rawHgz = rawHgz;
     out.tsHgUs = micros();
     return true;
-#else
-    (void)out;
-    return false;  // ISM330BX has no high-g accelerometer channel.
-#endif
 }
 
 const char* imuStatus() {

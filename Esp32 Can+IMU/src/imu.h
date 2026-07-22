@@ -41,5 +41,5 @@ const char* imuStatus();
 // Raw WHO_AM_I byte read from register 0x0F (for debugging)
 uint8_t     imuWhoAmI();
 
-// Model selected for this build ("ISM330BX" or "ISM6HG256X").
+// IMU model name: ISM6HG256X
 const char* imuModelName();
