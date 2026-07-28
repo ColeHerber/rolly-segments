@@ -1,0 +1,125 @@
+# ══════════════════════════════════════════════════════════════════════════
+#  flexdamp — MATERIAL TABLE
+# ══════════════════════════════════════════════════════════════════════════
+#
+#  Add a material by copying a block and changing the key. Select it with
+#  design.material.name in config.toml, or --material <key> at the CLI.
+#
+#  REQUIRED KEYS (the loader rejects a block missing any of these):
+#    E                    [Pa]     elastic modulus, AS PRINTED / AS CUT
+#    rho                  [kg/m^3] density, as printed (include infill voids)
+#    sigma_yield          [Pa]     yield stress, as printed
+#    poisson              [-]
+#    zeta                 [-]      material loss -> damping ratio (see note)
+#    anisotropy_knockdown [-]      multiplier on strength, in-plane bending
+#    fatigue_frac_1e6     [-]      endurance stress / yield stress at 1e6 cyc
+#    min_feature_mm       [mm]     smallest feature the process holds
+#    max_service_c        [C]      continuous service temperature
+#    source               [str]    where the numbers came from — MANDATORY
+#
+#  A NOTE ON MODULUS. Use the AS-PRINTED value, not the resin datasheet
+#  value. Printed FDM parts run 10–25% below bulk because of inter-bead
+#  voids. If you only have a datasheet number, knock it down and say so
+#  in `source`. Getting E wrong scales every computed frequency by sqrt(E).
+#
+#  A NOTE ON DAMPING. The per-material `zeta` here is a fallback. The
+#  optimizer uses damping.zeta_design from config.toml, which also drives
+#  the sensitivity band. This field exists so a material can carry its own
+#  default; it is only consulted if config.toml leaves zeta unset.
+# ══════════════════════════════════════════════════════════════════════════
+
+
+[petg]
+# The starting material. Printed flat, 0.4 mm nozzle, ~4 perimeters,
+# >=50% infill in the block regions and 100% solid through the flexures.
+E = 2.0e9
+# [EST] Datasheet bulk PETG is 2.0–2.2 GPa; printed measures 1.7–2.0.
+# 2.0e9 is the optimistic end of printed. MEASURE THIS on a 3-point bend
+# coupon before committing to a final part — see docs/.
+rho = 1270.0
+sigma_yield = 50.0e6
+# Bulk PETG tensile yield ~50 MPa. Printed in-layer runs close to this;
+# across layers it collapses to ~25 MPa, which is why print orientation
+# matters (see [process] in config.toml).
+poisson = 0.40
+zeta = 0.015                # [EST] see damping note above
+anisotropy_knockdown = 0.85 # [EST] in-plane bending, printed flat
+fatigue_frac_1e6 = 0.35     # [EST] typical amorphous thermoplastic
+min_feature_mm = 1.2
+max_service_c = 70.0        # PETG glass transition ~80 C; derate for creep
+source = "Bulk values from generic PETG datasheets; printed knockdowns are engineering estimates, NOT measured. Flagged [EST] pending coupon tests."
+
+
+# ── Additional materials: the table is open. Uncomment and edit. ─────────
+# The numbers below are placeholders with plausible magnitudes so the
+# schema is obvious. They are NOT validated — fill in real values and
+# rewrite `source` before designing against any of them.
+
+# [petg_cf]
+# # Carbon-fibre-filled PETG. Stiffer and more dimensionally stable, but
+# # markedly more brittle — the fatigue fraction drops and the fillet
+# # radius matters much more. Verify before use.
+# E = 4.5e9
+# rho = 1300.0
+# sigma_yield = 55.0e6
+# poisson = 0.38
+# zeta = 0.020
+# anisotropy_knockdown = 0.75
+# fatigue_frac_1e6 = 0.25
+# min_feature_mm = 1.2
+# max_service_c = 75.0
+# source = "PLACEHOLDER — not validated."
+
+# [nylon_pa12]
+# # Tough, high strain to failure, excellent fatigue life. The right
+# # material if the duty cycle ever moves off one-shot. Absorbs moisture,
+# # which softens it — condition and re-measure.
+# E = 1.6e9
+# rho = 1010.0
+# sigma_yield = 45.0e6
+# poisson = 0.39
+# zeta = 0.030
+# anisotropy_knockdown = 0.90
+# fatigue_frac_1e6 = 0.45
+# min_feature_mm = 1.2
+# max_service_c = 90.0
+# source = "PLACEHOLDER — not validated."
+
+# [spring_steel_1095]
+# # For a laser-cut / waterjet metal version. Two orders of magnitude more
+# # fatigue capacity than any printed polymer, and E is 100x PETG, so the
+# # flexures get far thinner for the same stiffness. min_feature is set by
+# # the cutting kerf, not a nozzle.
+# E = 205.0e9
+# rho = 7850.0
+# sigma_yield = 1200.0e6
+# poisson = 0.29
+# zeta = 0.002
+# anisotropy_knockdown = 1.0
+# fatigue_frac_1e6 = 0.45
+# min_feature_mm = 0.3
+# max_service_c = 200.0
+# source = "PLACEHOLDER — not validated."
+
+
+[_duty_cycle_presets]
+# Allowable-strain policy. Selected with --duty at the CLI.
+# The allowable strain is computed as:
+#
+#   eps_allow = (sigma_yield * anisotropy_knockdown * strength_frac)
+#               / (E * safety_factor * stress_concentration_kt)
+#
+# where strength_frac is 1.0 for yield-governed duty and
+# fatigue_frac_1e6 for the high-cycle case.
+
+one_shot.safety_factor = 2.0
+one_shot.use_fatigue = false
+one_shot.note = "Few cycles, yield-governed with SF=2. THIS IS THE SELECTED DEFAULT."
+
+intermediate.safety_factor = 1.5
+intermediate.use_fatigue = false
+intermediate.note = "~1e3-1e4 cycles. Yield-governed, reduced SF, informal derate."
+
+high_cycle.safety_factor = 1.5
+high_cycle.use_fatigue = true
+high_cycle.note = "Continuous operation. Fatigue-governed — roughly 3x more part for the same stroke."

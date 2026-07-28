@@ -1,0 +1,216 @@
+# ══════════════════════════════════════════════════════════════════════════
+#  flexdamp — MASTER CONFIGURATION
+# ══════════════════════════════════════════════════════════════════════════
+#
+#  Every tunable variable in the tool lives here or in materials.toml /
+#  actuators.toml. Nothing is hard-coded in the Python. If you find a magic
+#  number in the source, that is a bug — report it.
+#
+#  Units: SI throughout the solver (m, kg, s, Pa, N).
+#         Values in THIS file are given in the units named on each line,
+#         and converted on load. Anything ending _mm is millimetres,
+#         _hz is hertz, everything else is base SI.
+#
+#  Provenance convention: any value that is an ESTIMATE rather than a
+#  measured or datasheet number is tagged  # [EST]  and explained.
+#  Any value carried over from the existing MATLAB sims is tagged  # [FROM-SIM].
+# ══════════════════════════════════════════════════════════════════════════
+
+
+[design]
+# ── What the mechanism has to do ─────────────────────────────────────────
+# Role: resonant stroke amplifier. The motor delivers a small base motion;
+# the stagger-tuned chain amplifies it to the required output stroke.
+
+stroke_pp_mm = 50.0
+# Required output stroke, PEAK-TO-PEAK, measured in the GROUND FRAME
+# (absolute displacement of the final mass, not relative to the base).
+# This is the definition you selected. Changing to a relative-frame
+# definition means changing `stroke_frame` below, not this number.
+
+stroke_frame = "absolute"
+# "absolute" → output measured in ground frame (includes base motion)
+# "relative" → output measured against the moving base
+# The relative frame is the harsher requirement for the same number.
+
+freq_lo_hz = 0.0
+freq_hi_hz = 0.0
+# Target frequency range. LEAVE BOTH AT 0.0 to auto-derive from the
+# actuator block below (see actuators.toml -> [rs05]). Set explicitly to
+# override. The design must meet stroke_pp_mm at EVERY frequency in this
+# band — "work within the range", not just at a single tuned point.
+
+n_band_samples = 25
+# How many frequencies across the band the constraint is enforced at.
+# Raise if the response has sharp features between sample points; the
+# solver reports the worst-case sample so you can tell if it is aliasing.
+
+
+[material]
+name = "petg"
+# Key into materials.toml. Override at the CLI with --material <name>
+# or point at a different table entirely with --material-file <path>.
+
+
+[part]
+# ── Geometry of the flat part ────────────────────────────────────────────
+# Topology: a flat rectangular strip with slots milled/printed through it.
+# Each slot leaves two parallel leaf springs at the strip edges — a classic
+# parallel-leaf (parallelogram) flexure guiding motion ACROSS the strip.
+# Solid regions between slots are the tuned mass blocks.
+#
+#        motion  ↕
+#     ┌───────────────────────────────────────────────────┐
+#     │ ▓▓▓▓ │===========│ ▓▓▓▓▓▓ │===========│ ▓▓▓▓▓▓▓▓▓ │   ← W (width)
+#     │ mount│  slot=    │ mass 1 │  slot=    │  mass 2   │
+#     └───────────────────────────────────────────────────┘
+#              flexure L              flexure L
+#
+# The two beams above and below each slot ARE the flexure pair.
+
+thickness_mm = 6.0
+# Out-of-plane thickness of the part. ── THIS IS THE VALUE THE DXF DOES
+# NOT CARRY. ── The DXF is pure 2D; this number is written into the
+# emitted <part>.spec.json manifest so the downstream extrude/print step
+# knows what to use. Change it here, not in the DXF.
+
+width_mm = 40.0
+# Strip width W (across the motion axis). Sets mass-per-unit-length of the
+# blocks and the flexure spacing. Larger W = heavier blocks for the same
+# block length = shorter part, but a wider footprint.
+
+max_length_mm = 350.0
+# Hard envelope limit on total part length. Designs longer than this are
+# rejected. Set from your build volume / stock size.
+
+fillet_mm = 1.5
+# Radius at the four corners of every slot. These are the flexure roots —
+# the highest-stress points in the part and where it will actually fail.
+# Do not set below ~1.0 mm; see stress_concentration_kt below.
+
+stress_concentration_kt = 1.6
+# [EST] Elastic stress concentration factor at the filleted flexure root.
+# 1.6 is a reasonable value for a generous fillet (r/w > 1) on a filleted
+# shoulder. Drops toward ~1.3 for very generous fillets, rises past 2.5
+# for sharp ones. Applied as a straight multiplier on root strain.
+# Replace with an FE-derived value if you want tighter margins.
+
+min_oop_stiffness_ratio = 10.0
+# Minimum out-of-plane / in-plane bending stiffness ratio, which equals
+# (thickness/flexure_width)^2. This is what keeps the motion in the plane
+# of the part instead of letting the strip sway sideways out of it.
+#
+# It is a HARD constraint, not a preference: without it the optimizer picks
+# wide flexures to buy in-plane stiffness cheaply and drives the ratio to
+# ~1, at which point the part is equally happy to buckle out of plane and
+# the entire planar model is invalid.
+#
+# 10.0 means w <= thickness/sqrt(10) = 0.316*T. At T = 6 mm that caps the
+# flexure width at 1.90 mm. Raise it for more margin (and a thinner, softer
+# flexure); the practical floor is process.min_feature_mm.
+
+flexure_mass_fraction = 0.5
+# Fraction of each flexure's own mass lumped onto the block on each side.
+# 0.5 splits it evenly. The rigorous fixed-guided value is nearer 0.37 per
+# end, but the beams are light relative to the blocks in most solutions,
+# so this is a second-order correction. Exposed because it stops mattering
+# only if the blocks stay heavy — check `flexure_mass_frac_of_total` in
+# the emitted manifest.
+
+
+[process]
+# ── Manufacturing limits (FDM printing, flat on the bed) ─────────────────
+# Print orientation assumption: part laid FLAT, so `thickness_mm` is the Z
+# height and the in-plane bending stress acts WITHIN layers rather than
+# across them. This is the strong direction and is why the anisotropy
+# knockdown in materials.toml is mild. If you print it on edge, that
+# knockdown is wrong and the part will delaminate at the flexure roots.
+
+min_feature_mm = 1.2
+# Minimum wall/beam width the process can hold. 1.2 mm = 3 perimeters at a
+# 0.4 mm nozzle. Flexure width w is not allowed below this.
+
+min_slot_mm = 2.0
+# Minimum slot width the process can clear.
+
+[optimizer]
+n_stages_min = 1
+n_stages_max = 6
+# Range of stage counts to search. Each stage adds stroke capacity (the
+# stroke is shared, so no single flexure over-strains) and adds a mode to
+# spread across the band, at the cost of length.
+
+stagger = true
+# true  → each stage gets its own block length, so each stage has a
+#         different natural frequency and the chain's modes spread across
+#         the target band. Flexure L and w stay COMMON across stages so
+#         every flexure is identical and every stage has the same strain
+#         capacity. This is the "stagger-tuned" configuration.
+# false → all blocks identical; modes fall where the uniform-chain
+#         eigenvalues put them.
+
+objective = "min_length"
+# "min_length" → shortest part meeting all constraints (default)
+# "min_mass"   → lightest part meeting all constraints
+
+seed = 12345
+# RNG seed for the global search, so runs are reproducible.
+
+maxiter = 220
+popsize = 18
+# differential_evolution settings. Raise both if the solver reports that
+# it is not converging; lower them for a quick look.
+
+
+[damping]
+# ── The weakest number in the whole model ────────────────────────────────
+# Resonant amplification is Q = 1/(2*zeta). Printed-PETG damping is poorly
+# characterised in the literature (0.01–0.04 is the honest spread), and a
+# 4x spread in zeta is a 4x spread in achievable stroke. The solver designs
+# to `zeta_design` and then REPORTS the stroke you would actually get at
+# the two ends of the sensitivity band, so you can see the exposure.
+#
+# If you measure only one thing about this mechanism, measure zeta.
+# Procedure: print one stage, displace it, release, log the decay with the
+# encoder or a phone camera at 240 fps, fit the log-decrement.
+
+zeta_design = 0.015     # [EST] value the optimizer designs against
+zeta_lo = 0.010         # [EST] optimistic end of the reported band
+zeta_hi = 0.040         # [EST] pessimistic end of the reported band
+
+
+[actuator]
+name = "rs05"
+# Key into actuators.toml.
+
+use_torque_limit = true
+# Enforce the reflected-rotor-inertia torque limit. Setting this false
+# reproduces the (incorrect) behaviour of the existing MATLAB sims, which
+# modelled only the 480 rpm velocity limit and therefore happily selected
+# drive frequencies in the hundreds of Hz. Kept as a switch so you can
+# reproduce the old results and see the difference, NOT because false is
+# ever a defensible setting for a real design.
+
+
+[output]
+dxf_version = "R2010"
+# DXF only. Nothing in this toolchain writes DWG — ezdxf cannot, and there
+# is no ODA File Converter or FreeCAD on this machine. R2010 imports into
+# every CAD package worth using.
+
+units = "mm"
+# DXF drawing units. The manifest always records SI as well.
+
+layer_outline = "OUTLINE"
+layer_slots = "FLEXURE"
+layer_holes = "MOUNT"
+layer_notes = "ANNOTATION"
+# Layer names in the emitted DXF. ANNOTATION carries text that is NOT
+# part of the cut path — strip that layer before manufacturing.
+
+mount_hole_dia_mm = 4.2
+# Clearance for M4. Two holes in the fixed mount block, two in the output
+# block for whatever the chain drives.
+
+mount_hole_inset_mm = 8.0
+# Hole centre distance from the block's outer edges.

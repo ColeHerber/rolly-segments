@@ -1,0 +1,127 @@
+# ══════════════════════════════════════════════════════════════════════════
+#  flexdamp — ACTUATOR TABLE
+# ══════════════════════════════════════════════════════════════════════════
+#
+#  The actuator sets the DEFAULT frequency band, because the band is a
+#  property of what the motor can actually do, not a free choice.
+#
+#  ── THE CORRECTION THAT MATTERS ──────────────────────────────────────────
+#  The existing MATLAB sims (bistable_excitation_sim.m) model exactly one
+#  motor constraint: the 480 rpm no-load velocity limit. They then sweep
+#  drive frequency to 650 Hz and report "optimal" frequencies in the
+#  hundreds of Hz.
+#
+#  That is wrong, and your own derivation already contains the fix. The
+#  binding constraint is not speed, it is the torque needed to RECIPROCATE
+#  the reflected rotor inertia:
+#
+#      J_eff  = J_rotor * n_gear^2   (+ gear and output inertia)
+#      tau    = J_eff * theta * omega^2      for theta = amplitude [rad]
+#
+#  The n_gear^2 factor is brutal: at 7.75:1 the rotor inertia appears ~60x
+#  larger at the output. Running the numbers with the estimate below, the
+#  2/3-rated-torque budget is exhausted somewhere around 15-30 Hz, not
+#  650 Hz. Everything the old sims report above ~40 Hz is unreachable.
+#
+#  bistable_math_derivation.typ derives this (see the Gearbox Effects
+#  section, eq. J_eff and f_cut) and states the design rule
+#  "verify f_n1 < f_cut". The code never applied it. This table does.
+# ══════════════════════════════════════════════════════════════════════════
+
+
+[rs05]
+# RobStride RS05, from "RS05User Manual260428.pdf" unless noted.
+
+tau_rated = 1.6
+# [N*m] "Rated load: 1.6 N.m (Tested at 100 rpm)". Output-referred.
+
+tau_peak = 5.5
+# [N*m] "Peak load: 5.5 N.m". Short duration only — NOT the design budget.
+
+torque_budget_frac = 0.6666667
+# [-] Fraction of RATED torque the design is allowed to command.
+# 2/3 per the design brief -> 1.067 N*m.
+
+omega_max_out = 50.265
+# [rad/s] Output no-load speed. "No load speed: 480 rpm" -> 50.265 rad/s.
+
+n_gear = 7.75
+# [-] Planetary reduction ratio.
+#
+# NOT stated anywhere in the RS05 manual. It is asserted in
+# rs05_motor_specifications.typ without a source. It does, however, survive
+# an independent cross-check against three manual figures:
+#
+#   Back-EMF  7.4 Vrms/kRPM at a 48 V bus  ->  rotor ~3720 rpm no-load
+#   3720 / 480 (stated output no-load)     ->  7.75          ✓
+#   Kt 0.94 N*m/Arms x 1.7 Arms (=2.4 Apk) ->  1.6 N*m rated ✓
+#
+# The second check also confirms that Kt and all torque ratings in the
+# manual are OUTPUT-referred, not rotor-referred. Treat 7.75 as verified
+# by consistency rather than by datasheet.
+
+J_rotor = 3.0e-5
+# [kg*m^2]  ── [EST] THE LEAST TRUSTWORTHY NUMBER IN THIS FILE. ──
+#
+# The RS05 manual does not publish rotor inertia. This is an estimate for
+# a 20-pole rotor in a 70x70 mm frame at 191 g total mass, assuming the
+# rotor is roughly a third of that at ~20 mm radius of gyration:
+#     J ~ 0.06 kg * (0.020 m)^2 ~ 2.4e-5, rounded up to 3.0e-5.
+#
+# Plausible range is 2e-5 to 5e-5, and the upper frequency limit scales as
+# 1/J_eff, so this single number moves the top of the default band between
+# roughly 20 Hz and 35 Hz.
+#
+# MEASURE IT. See docs/rotor_inertia_measurement.md for two procedures
+# (spin-down and torque-step) that need only the motor and a CAN link.
+# Then replace this value and clear the [EST] tag.
+
+J_gear = 0.0
+J_output = 0.0
+# [kg*m^2] Gear-train and output-side inertia, referred to the output
+# shaft. Left at zero — they are second order next to J_rotor * n_gear^2,
+# but exposed so they can be filled in if you ever characterise the unit.
+
+lever_arm = 0.040
+# [m] Distance from the MOTOR AXIS to the CENTRE OF THE FIRST MODULE -- the
+# point where drive force is applied to the chain. USER-SPECIFIED (PLAN.md A3).
+#
+# Available base amplitude is LINEAR in this: A_b = tau_budget*r/(J_eff*w^2).
+# The earlier 0.050 was inherited from bistable_excitation_sim.m without
+# justification; 0.040 is your specified value and is ~20% less capable.
+#
+# The tool reports an advisory inertia-matched optimum
+# r_opt = sqrt(J_eff*A_b*omega^2 / F_chain) next to whatever you set, but it
+# never overrides your value.
+# Force available at the base = tau_budget / lever_arm = 21.3 N at 2/3
+# rated. Note that force is NOT the binding constraint for this mechanism
+# (typical demand is ~1 N); stroke and strain are.
+
+unbalance_me = 1.5e-4
+# [kg*m] Unbalance mass x eccentricity, for the `eccentric` drive only.
+# 1.5e-4 = 50 g at 3 mm, matching m_unbal/e_unbal in bistable_curved_beam.m.
+# Centrifugal force is F = unbalance_me * omega^2, so this scales force
+# linearly. Irrelevant when --drive reciprocating.
+
+k_gear = 0.0
+# [N*m/rad] Gear-mesh torsional stiffness, for the f_cut low-pass check
+# derived in bistable_math_derivation.typ. Zero disables the check.
+# Unknown for the RS05 — if you measure it, f_cut = sqrt(k_gear/J_eff)/2pi
+# gives the frequency above which the gearbox filters excitation out
+# before it reaches the plate, and the design rule is f_design < f_cut.
+
+band_lo_hz = 5.0
+# [Hz] Lower end of the auto-derived default band. Not a motor limit —
+# a practical floor. Below this the base amplitude needed to reach the
+# stroke gets large and the whole assembly becomes a pendulum.
+
+band_hi_search_hz = 60.0
+# [Hz] Upper bound for the automatic torque-limited band search. The
+# solver walks up from band_lo_hz and stops where the motor can no longer
+# deliver a useful base amplitude; this caps how far it looks.
+
+band_min_base_amp = 0.0005
+# [m] The auto-derived band ends at the frequency where the torque- and
+# velocity-limited base amplitude falls below this. 0.5 mm is about the
+# point where backlash and compliance in a real linkage eat the whole
+# commanded motion. Raise it to get a more conservative band.
